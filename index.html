@@ -1,157 +1,1368 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Analyst Data Lab | Learn Data Analysis With Real Business Projects</title>
-<meta name="description" content="Free messy business datasets and project briefs for aspiring data analysts. Learn Power BI, SQL, Excel and Python by solving realistic problems.">
-<style>
-:root{--navy:#102a43;--navy2:#243b53;--accent:#f0b429;--bg:#f7f9fb;--card:#fff;--text:#1f2d3d;--muted:#52606d;--line:#dde3ea}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text);background:var(--bg);line-height:1.6}
-a{color:inherit}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:10}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-.brand{font-weight:700;text-decoration:none;letter-spacing:.2px}
-nav a{color:#d9e2ec;text-decoration:none;margin-left:20px;font-size:.95rem}
-nav a:hover{color:#fff}
-.btn{display:inline-block;background:var(--accent);color:#102a43;font-weight:700;padding:13px 24px;border-radius:8px;text-decoration:none;border:0;cursor:pointer;font-size:1rem}
-.btn:hover{filter:brightness(1.07)}
-.btn.ghost{background:transparent;color:#fff;border:1.5px solid #9fb3c8}
-.hero{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;padding:76px 0 68px}
-.hero h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.15;max-width:720px;margin-bottom:18px}
-.hero p{font-size:1.15rem;color:#d9e2ec;max-width:620px;margin-bottom:28px}
-.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
-.hero small{display:block;margin-top:16px;color:#9fb3c8}
-section{padding:60px 0}
-h2{font-size:1.8rem;color:var(--navy);margin-bottom:10px}
-.sub{color:var(--muted);max-width:640px;margin-bottom:30px}
-.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
-.card h3{color:var(--navy);margin-bottom:6px;font-size:1.1rem}
-.card p{color:var(--muted);font-size:.97rem}
-.tag{display:inline-block;font-size:.75rem;font-weight:700;background:#e6eef6;color:var(--navy);border-radius:20px;padding:3px 10px;margin-bottom:10px}
-.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.steps{counter-reset:s;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.step{counter-increment:s;padding-left:50px;position:relative}
-.step:before{content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;display:grid;place-items:center}
-.step b{display:block;color:var(--navy)}
-.step span{color:var(--muted);font-size:.95rem}
-.about{display:grid;gap:30px;grid-template-columns:1.4fr 1fr;align-items:start}
-.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.badge{background:var(--navy);color:#fff;border-radius:6px;padding:6px 12px;font-weight:700;font-size:.85rem}
-.signup{background:var(--navy);color:#fff;border-radius:14px;padding:34px;text-align:center}
-.signup h2{color:#fff}
-.signup p{color:#d9e2ec;margin-bottom:20px}
-.waitlist .card{display:flex;flex-direction:column;justify-content:space-between}
-.waitlist .btn{margin-top:16px;text-align:center}
-footer{background:var(--navy);color:#9fb3c8;padding:30px 0;font-size:.92rem}
-footer a{color:#d9e2ec;margin-right:16px}
-@media(max-width:760px){nav{display:none}.about{grid-template-columns:1fr}.hero{padding:52px 0}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Analyst Data Lab | Practical Data Analytics Education</title>
+
+    <meta
+        name="description"
+        content="Learn practical data analytics through Power BI, SQL, Excel, Python, Microsoft Fabric, projects, tutorials and career resources."
+    >
+
+    <meta name="theme-color" content="#102a43">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: #172033;
+            background: #ffffff;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: min(1180px, calc(100% - 48px));
+            margin: auto;
+        }
+
+        /* HEADER */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.97);
+            border-bottom: 1px solid #e5e7eb;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            min-height: 78px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #102a43;
+            flex-shrink: 0;
+        }
+
+        .brand-logo {
+            width: 58px;
+            height: 58px;
+            object-fit: contain;
+            border-radius: 50%;
+        }
+
+        .brand-name {
+            font-size: 20px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        nav a {
+            color: #475569;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            color: #2563eb;
+        }
+
+        .nav-button {
+            background: #2563eb;
+            color: #ffffff !important;
+            padding: 10px 18px;
+            border-radius: 7px;
+        }
+
+        .nav-button:hover {
+            background: #1d4ed8;
+        }
+
+        /* HERO */
+
+        .hero {
+            background:
+                radial-gradient(
+                    circle at top right,
+                    #dbeafe 0,
+                    transparent 35%
+                ),
+                linear-gradient(
+                    135deg,
+                    #f8fbff 0%,
+                    #eef5ff 100%
+                );
+
+            padding: 90px 0 100px;
+        }
+
+        .hero-container {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+        .eyebrow {
+            color: #2563eb;
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 5vw, 58px);
+            line-height: 1.08;
+            color: #102a43;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 span {
+            color: #2563eb;
+        }
+
+        .hero-text {
+            max-width: 650px;
+            font-size: 19px;
+            color: #526174;
+            margin-bottom: 32px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .primary-button,
+        .secondary-button,
+        .career-button {
+            display: inline-block;
+            padding: 14px 24px;
+            border-radius: 8px;
+            font-weight: 700;
+            transition: 0.2s ease;
+        }
+
+        .primary-button {
+            background: #2563eb;
+            color: #ffffff;
+        }
+
+        .primary-button:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        .secondary-button {
+            background: #ffffff;
+            color: #2563eb;
+            border: 1px solid #cbd5e1;
+        }
+
+        .secondary-button:hover {
+            background: #f8fafc;
+            transform: translateY(-2px);
+        }
+
+        /* HERO CARD */
+
+        .hero-card {
+            background: #ffffff;
+            border: 1px solid #dce5f0;
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0 18px 45px rgba(30, 64, 175, 0.1);
+        }
+
+        .hero-card h3 {
+            color: #102a43;
+            font-size: 21px;
+            margin-bottom: 20px;
+        }
+
+        .learning-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 0;
+            border-bottom: 1px solid #edf0f4;
+        }
+
+        .learning-item:last-child {
+            border-bottom: none;
+        }
+
+        .learning-icon {
+            width: 42px;
+            height: 42px;
+            background: #eff6ff;
+            color: #2563eb;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .learning-item strong {
+            display: block;
+            color: #172033;
+        }
+
+        .learning-item small {
+            color: #718096;
+        }
+
+        /* SECTIONS */
+
+        section {
+            padding: 85px 0;
+        }
+
+        .section-heading {
+            max-width: 700px;
+            text-align: center;
+            margin: 0 auto 50px;
+        }
+
+        .section-heading h2 {
+            color: #102a43;
+            font-size: 36px;
+            line-height: 1.2;
+            margin-bottom: 14px;
+        }
+
+        .section-heading p {
+            color: #64748b;
+            font-size: 17px;
+        }
+
+        /* LEARNING PATHS */
+
+        .learning-section {
+            background: #ffffff;
+        }
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 18px;
+        }
+
+        .course-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 26px 20px;
+            transition: 0.2s ease;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            border-color: #bfdbfe;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+        }
+
+        .course-number {
+            color: #2563eb;
+            font-size: 13px;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .course-card h3 {
+            color: #102a43;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .course-card p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        /* LEARN BY DOING */
+
+        .why-section,
+        .resource-section {
+            background: #f8fafc;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .feature-card {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background: #eff6ff;
+            color: #2563eb;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            color: #102a43;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        .feature-card p {
+            color: #64748b;
+            font-size: 15px;
+        }
+
+        /* PROJECTS */
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .project-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            overflow: hidden;
+            background: #ffffff;
+            transition: 0.2s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+        }
+
+        .project-top {
+            background: #102a43;
+            color: #ffffff;
+            padding: 28px;
+        }
+
+        .project-top h3 {
+            margin-bottom: 7px;
+            font-size: 20px;
+        }
+
+        .project-top p {
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        .project-body {
+            padding: 25px;
+        }
+
+        .project-body p {
+            color: #64748b;
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+        .project-link {
+            color: #2563eb;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .project-link:hover {
+            color: #1d4ed8;
+        }
+
+        /* CAREERS */
+
+        .career-section {
+            background: #102a43;
+            color: #ffffff;
+        }
+
+        .career-container {
+            max-width: 850px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .career-container h2 {
+            font-size: 38px;
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+
+        .career-container p {
+            color: #cbd5e1;
+            font-size: 17px;
+            margin-bottom: 30px;
+        }
+
+        .career-button {
+            background: #ffffff;
+            color: #102a43;
+        }
+
+        .career-button:hover {
+            background: #e2e8f0;
+            transform: translateY(-2px);
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #0b1729;
+            color: #cbd5e1;
+            padding: 50px 0 25px;
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .footer-brand {
+            max-width: 430px;
+        }
+
+        .footer-brand h3 {
+            color: #ffffff;
+            margin-bottom: 8px;
+            font-size: 20px;
+        }
+
+        .footer-brand p {
+            font-size: 14px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            color: #ffffff;
+            border: 1px solid #334155;
+            padding: 8px 13px;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+
+        .social-links a:hover {
+            background: #1e3a5f;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        .footer-links a:hover {
+            color: #ffffff;
+        }
+
+        .footer-bottom {
+            margin-top: 35px;
+            padding-top: 20px;
+            border-top: 1px solid #243247;
+            font-size: 13px;
+        }
+
+        
+        /* STARTER PACK / ABOUT / WAITLIST */
+
+        .signup-box {
+            background: #102a43;
+            color: #ffffff;
+            border-radius: 18px;
+            padding: 40px;
+            text-align: center;
+            margin-top: 36px;
+        }
+
+        .signup-box h3 {
+            font-size: 26px;
+            margin-bottom: 10px;
+        }
+
+        .signup-box p {
+            color: #cbd5e1;
+            margin-bottom: 22px;
+        }
+
+        .signup-box .primary-button {
+            background: #ffffff;
+            color: #102a43;
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 800;
+            background: #1e3a5f;
+            color: #bfdbfe;
+            border-radius: 20px;
+            padding: 3px 11px;
+            margin-bottom: 10px;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 0.7fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-grid h2 {
+            color: #102a43;
+            font-size: 36px;
+            line-height: 1.2;
+            margin-bottom: 14px;
+        }
+
+        .about-grid p {
+            color: #64748b;
+            font-size: 17px;
+        }
+
+        .badge-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 22px;
+        }
+
+        .badge {
+            background: #eff6ff;
+            color: #1d4ed8;
+            border: 1px solid #bfdbfe;
+            font-weight: 800;
+            font-size: 14px;
+            padding: 8px 14px;
+            border-radius: 8px;
+        }
+
+        .waitlist-action {
+            text-align: center;
+            margin-top: 34px;
+        }
+
+        @media (max-width: 850px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .signup-box {
+                padding: 28px 20px;
+            }
+
+            .about-grid h2 {
+                font-size: 30px;
+            }
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 1050px) {
+            .course-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 850px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .feature-grid,
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                gap: 14px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .container {
+                width: min(100% - 32px, 1180px);
+            }
+
+            .nav-container {
+                flex-direction: column;
+                padding: 12px 0;
+            }
+
+            nav {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            nav a {
+                font-size: 13px;
+            }
+
+            .nav-button {
+                padding: 8px 13px;
+            }
+
+            .hero {
+                padding: 60px 0 70px;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero-text {
+                font-size: 17px;
+            }
+
+            section {
+                padding: 65px 0;
+            }
+
+            .course-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-heading h2 {
+                font-size: 30px;
+            }
+
+            .career-container h2 {
+                font-size: 30px;
+            }
+
+            .footer-container {
+                flex-direction: column;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-<header>
-  <div class="wrap">
-    <a class="brand" href="#">Analyst Data Lab</a>
-    <nav>
-      <a href="#free">Free Starter Pack</a>
-      <a href="#learn">What you'll learn</a>
-      <a href="#about">About</a>
-      <a href="#join">Join</a>
-    </nav>
-  </div>
-</header>
+    <!-- HEADER -->
 
-<div class="hero">
-  <div class="wrap">
-    <h1>Learn data analysis with real business projects, not toy datasets.</h1>
-    <p>Messy payroll, retail and engineering data from realistic Nigerian business settings. Clean it, analyse it, and build a portfolio project you can talk about in interviews.</p>
-    <div class="cta">
-      <a class="btn" href="#free">Get the free Starter Pack</a>
-      <a class="btn ghost" href="#join">Join the waitlist</a>
-    </div>
-    <small>Free. 3 datasets, 3 project briefs. Built with Power BI, SQL, Excel and Python in mind.</small>
-  </div>
-</div>
+    <header>
+        <div class="container nav-container">
 
-<section id="free">
-  <div class="wrap">
-    <h2>Free Starter Pack</h2>
-    <p class="sub">Three deliberately messy datasets, each with a business scenario, data dictionary, tasks and a write-up template. All data is synthetic.</p>
-    <div class="grid">
-      <div class="card"><span class="tag">HR / Audit</span><h3>Payroll Health Check</h3><p>285 payroll rows with duplicates, shared bank accounts, bad dates and implausible overtime. Find what an auditor would flag.</p></div>
-      <div class="card"><span class="tag">Retail</span><h3>Retail Sales Dashboard</h3><p>1,500+ orders across 5 Lagos branches. Clean the branch names and dates, then find the weakest branch.</p></div>
-      <div class="card"><span class="tag">Engineering</span><h3>Project Cost and Schedule Review</h3><p>200 project tasks with budgets, progress and schedules that don't add up. Report where management should intervene.</p></div>
-    </div>
-    <div class="signup" style="margin-top:30px">
-      <h2>Download it free</h2>
-      <p>Enter your email on the next page and get the download link straight away.</p>
-      <!-- STEP 1: replace the link below with your Tally / Google Form URL -->
-      <a class="btn" href="REPLACE_WITH_YOUR_SIGNUP_FORM_LINK">Get the Starter Pack</a>
-    </div>
-  </div>
-</section>
+            <a href="#" class="brand">
+                <img
+                    src="logo.jpg"
+                    alt="Analyst Data Lab logo"
+                    class="brand-logo"
+                >
 
-<section class="alt" id="learn">
-  <div class="wrap">
-    <h2>How you learn here</h2>
-    <p class="sub">Tutorials alone won't get you hired. Projects that show how you think will.</p>
-    <div class="steps">
-      <div class="step"><b>Profile first</b><span>Look at the data before touching it: blanks, duplicates, odd values.</span></div>
-      <div class="step"><b>Clean and log</b><span>Fix issues and record every change, as a real analyst would.</span></div>
-      <div class="step"><b>Answer the business question</b><span>Build the analysis in Power BI, SQL, Excel or Python.</span></div>
-      <div class="step"><b>Publish your write-up</b><span>Use the template to turn it into a portfolio piece.</span></div>
-    </div>
-  </div>
-</section>
+                <div class="brand-name">
+                    Analyst Data Lab
+                </div>
+            </a>
 
-<section id="about">
-  <div class="wrap about">
-    <div>
-      <h2>Who's behind this</h2>
-      <p class="sub" style="margin-bottom:12px">Analyst Data Lab is run by a Microsoft-certified data analyst with hands-on experience across engineering, audit, HR and consulting. The projects here are built around the kind of problems that appear in real workplaces.</p>
-      <div class="badges">
-        <span class="badge">PL-300</span><span class="badge">DP-600</span><span class="badge">DP-700</span>
-      </div>
-    </div>
-    <div class="card">
-      <h3>What you'll practise</h3>
-      <p>Power BI and DAX, SQL, Excel, Python and Pandas, Microsoft Fabric concepts, data cleaning, audit-style checks and business storytelling.</p>
-    </div>
-  </div>
-</section>
+            <nav>
+                <a href="#learn">Learn</a>
+                <a href="#projects">Projects</a>
+                <a href="#resources">Resources</a>
+                <a href="#careers">Careers</a>
 
-<section class="alt waitlist" id="join">
-  <div class="wrap">
-    <h2>Coming next</h2>
-    <p class="sub">Join the waitlist and tell us what you want most. Early members get first access and early pricing.</p>
-    <div class="grid">
-      <div class="card"><div><span class="tag">Paid packs</span><h3>Guided Project Packs</h3><p>Full briefs with step-by-step milestones, a solution outline and a portfolio write-up template.</p></div></div>
-      <div class="card"><div><span class="tag">Cohort</span><h3>8-Week Live Cohort</h3><p>Small group, live sessions, project feedback, CV and portfolio review.</p></div></div>
-      <div class="card"><div><span class="tag">AI</span><h3>Learn Data Analysis With AI</h3><p>Use AI to write SQL and DAX, then learn to verify it so you never trust it blindly.</p></div></div>
-    </div>
-    <p style="margin-top:24px">
-      <!-- STEP 2: replace with your waitlist form link (can be the same form with an extra question) -->
-      <a class="btn" href="REPLACE_WITH_YOUR_WAITLIST_FORM_LINK">Join the waitlist</a>
-    </p>
-  </div>
-</section>
+                <a href="#free" class="nav-button">Free Starter Pack</a>
+            </nav>
 
-<footer>
-  <div class="wrap">
-    <p><b style="color:#fff">Analyst Data Lab</b>: practical data analytics education.</p>
-    <p style="margin-top:10px">
-      <a href="mailto:analystdatalab@outlook.com">Contact</a>
-      <a href="https://www.instagram.com/analystdatalab/">Instagram</a>
-      <a href="https://www.tiktok.com/@analystdatalab">TikTok</a>
-    </p>
-    <p style="margin-top:10px">&copy; 2026 Analyst Data Lab. All datasets are synthetic and for learning use.</p>
-  </div>
-</footer>
+        </div>
+    </header>
+
+
+    <!-- HERO -->
+
+    <main>
+
+        <section class="hero">
+
+            <div class="container hero-container">
+
+                <div>
+
+                    <div class="eyebrow">
+                        Practical Data Analytics Education
+                    </div>
+
+                    <h1>
+                        Learn data analysis with
+                        <span>real business projects.</span>
+                    </h1>
+
+                    <p class="hero-text">
+                        Messy payroll, retail and engineering data from realistic business settings. Clean it, analyse it and build a portfolio project you can talk about in interviews.
+                    </p>
+
+                    <div class="hero-buttons">
+
+                        <a href="#free" class="primary-button">Get the free Starter Pack</a>
+
+                        <a href="#projects" class="secondary-button">
+                            View Projects
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <div class="hero-card">
+
+                    <h3>
+                        What You'll Learn
+                    </h3>
+
+                    <div class="learning-item">
+                        <div class="learning-icon">BI</div>
+
+                        <div>
+                            <strong>Power BI</strong>
+                            <small>Dashboards, DAX and modelling</small>
+                        </div>
+                    </div>
+
+                    <div class="learning-item">
+                        <div class="learning-icon">SQL</div>
+
+                        <div>
+                            <strong>SQL</strong>
+                            <small>Querying and data analysis</small>
+                        </div>
+                    </div>
+
+                    <div class="learning-item">
+                        <div class="learning-icon">EX</div>
+
+                        <div>
+                            <strong>Excel</strong>
+                            <small>Analysis and reporting</small>
+                        </div>
+                    </div>
+
+                    <div class="learning-item">
+                        <div class="learning-icon">PY</div>
+
+                        <div>
+                            <strong>Python</strong>
+                            <small>Python and Pandas</small>
+                        </div>
+                    </div>
+
+                    <div class="learning-item">
+                        <div class="learning-icon">MF</div>
+
+                        <div>
+                            <strong>Microsoft Fabric</strong>
+                            <small>Analytics and data engineering</small>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FREE STARTER PACK -->
+
+        <section id="free">
+
+            <div class="container">
+
+                <div class="section-heading">
+                    <h2>Free Starter Pack</h2>
+
+                    <p>
+                        Three deliberately messy datasets, each with a business
+                        scenario, data dictionary, tasks and a write-up template.
+                        All data is synthetic.
+                    </p>
+                </div>
+
+                <div class="project-grid">
+
+                    <div class="project-card">
+                        <div class="project-top">
+                            <span class="tag">HR / Audit</span>
+                            <h3>Payroll Health Check</h3>
+                            <p>285 rows &bull; Intermediate</p>
+                        </div>
+                        <div class="project-body">
+                            <p>
+                                Duplicates, shared bank accounts, mixed dates and
+                                implausible overtime. Find what an auditor would flag.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-top">
+                            <span class="tag">Retail</span>
+                            <h3>Retail Sales Dashboard</h3>
+                            <p>1,500+ orders &bull; Beginner</p>
+                        </div>
+                        <div class="project-body">
+                            <p>
+                                Five Lagos branches with inconsistent names and
+                                dates. Clean the data, then find the weakest branch.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-top">
+                            <span class="tag">Engineering</span>
+                            <h3>Project Cost and Schedule Review</h3>
+                            <p>200 tasks &bull; Intermediate</p>
+                        </div>
+                        <div class="project-body">
+                            <p>
+                                Budgets, progress and schedules that do not add up.
+                                Report where management should step in.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="signup-box">
+                    <h3>Download it free</h3>
+                    <p>3 datasets, 3 project briefs and a README. Free to download.</p>
+                    <a href="Analyst-Data-Lab-Starter-Pack.zip" download class="primary-button">
+                        Get the Starter Pack
+                    </a>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- LEARNING PATHS -->
+
+        <section id="learn" class="learning-section">
+
+            <div class="container">
+
+                <div class="section-heading">
+                    <h2>Start Building Your Skills</h2>
+
+                    <p>
+                        Learn the tools and concepts that form the foundation
+                        of modern data analytics.
+                    </p>
+                </div>
+
+
+                <div class="course-grid">
+
+                    <div class="course-card">
+                        <div class="course-number">01</div>
+                        <h3>Power BI</h3>
+                        <p>
+                            Build dashboards, analyse data and communicate insights.
+                        </p>
+                    </div>
+
+                    <div class="course-card">
+                        <div class="course-number">02</div>
+                        <h3>SQL</h3>
+                        <p>
+                            Learn to retrieve, transform and analyse data.
+                        </p>
+                    </div>
+
+                    <div class="course-card">
+                        <div class="course-number">03</div>
+                        <h3>Excel</h3>
+                        <p>
+                            Develop strong foundations in analysis and reporting.
+                        </p>
+                    </div>
+
+                    <div class="course-card">
+                        <div class="course-number">04</div>
+                        <h3>Python</h3>
+                        <p>
+                            Use Python and Pandas to work with real datasets.
+                        </p>
+                    </div>
+
+                    <div class="course-card">
+                        <div class="course-number">05</div>
+                        <h3>Microsoft Fabric</h3>
+                        <p>
+                            Explore modern analytics and data engineering.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- LEARN BY DOING -->
+
+        <section class="why-section">
+
+            <div class="container">
+
+                <div class="section-heading">
+                    <h2>Learn by Doing</h2>
+
+                    <p>
+                        Move beyond watching tutorials. Build, practise and
+                        solve realistic data problems.
+                    </p>
+                </div>
+
+
+                <div class="feature-grid">
+
+                    <div class="feature-card">
+                        <div class="feature-icon">01</div>
+
+                        <h3>Practical Tutorials</h3>
+
+                        <p>
+                            Step-by-step lessons focused on skills you can
+                            actually use.
+                        </p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">02</div>
+
+                        <h3>Real Projects</h3>
+
+                        <p>
+                            Work through realistic datasets, business questions
+                            and analytics problems.
+                        </p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">03</div>
+
+                        <h3>Career Guidance</h3>
+
+                        <p>
+                            Learn how to turn your technical skills into a
+                            practical data career.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROJECTS -->
+
+        <section id="projects">
+
+            <div class="container">
+
+                <div class="section-heading">
+                    <h2>Practice With Projects</h2>
+
+                    <p>
+                        Build your confidence by solving practical business
+                        and data problems.
+                    </p>
+                </div>
+
+
+                <div class="project-grid">
+
+                    <div class="project-card">
+
+                        <div class="project-top">
+                            <h3>Data Analytics Projects</h3>
+                            <p>Beginner to Intermediate</p>
+                        </div>
+
+                        <div class="project-body">
+                            <p>
+                                Analyse realistic datasets and create useful
+                                business insights.
+                            </p>
+
+                            <a href="#free" class="project-link">Get the free projects →</a>
+                        </div>
+
+                    </div>
+
+
+                    <div class="project-card">
+
+                        <div class="project-top">
+                            <h3>Business Case Studies</h3>
+                            <p>Problem → Analysis → Insight</p>
+                        </div>
+
+                        <div class="project-body">
+                            <p>
+                                Learn how analysts approach real business
+                                questions using data.
+                            </p>
+
+                            <a href="#join" class="project-link">Join the waitlist →</a>
+                        </div>
+
+                    </div>
+
+
+                    <div class="project-card">
+
+                        <div class="project-top">
+                            <h3>Hands-On Exercises</h3>
+                            <p>Practice Your Skills</p>
+                        </div>
+
+                        <div class="project-body">
+                            <p>
+                                Strengthen your skills through practical
+                                analytics challenges.
+                            </p>
+
+                            <a href="#free" class="project-link">Try the exercises →</a>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT -->
+
+        <section id="about">
+
+            <div class="container about-grid">
+
+                <div>
+                    <h2>Who is behind Analyst Data Lab</h2>
+                    <p>
+                        Analyst Data Lab is run by a Microsoft-certified data
+                        analyst with hands-on experience across engineering, audit,
+                        HR and consulting. The projects here are built around the
+                        kind of problems that appear in real workplaces.
+                    </p>
+                    <div class="badge-row">
+                        <span class="badge">PL-300</span>
+                        <span class="badge">DP-600</span>
+                        <span class="badge">DP-700</span>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <h3>What you will practise</h3>
+                    <p>
+                        Power BI and DAX, SQL, Excel, Python and Pandas, Microsoft
+                        Fabric concepts, data cleaning, audit-style checks and
+                        business storytelling.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RESOURCES -->
+
+        <section id="resources" class="resource-section">
+
+            <div class="container">
+
+                <div class="section-heading">
+                    <h2>Resources for Your Journey</h2>
+
+                    <p>
+                        Useful learning materials to help you keep progressing.
+                    </p>
+                </div>
+
+
+                <div class="feature-grid">
+
+                    <div class="feature-card">
+
+                        <div class="feature-icon">T</div>
+
+                        <h3>Tutorials</h3>
+
+                        <p>
+                            Practical guides covering analytics tools,
+                            techniques and workflows.
+                        </p>
+
+                    </div>
+
+
+                    <div class="feature-card">
+
+                        <div class="feature-icon">R</div>
+
+                        <h3>Learning Resources</h3>
+
+                        <p>
+                            Curated resources to help you learn more efficiently.
+                        </p>
+
+                    </div>
+
+
+                    <div class="feature-card">
+
+                        <div class="feature-icon">C</div>
+
+                        <h3>Community (coming soon)</h3>
+
+                        <p>
+                            A place for learners to ask questions, share
+                            progress and learn together.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- WAITLIST -->
+
+        <section id="join" class="why-section">
+
+            <div class="container">
+
+                <div class="section-heading">
+                    <h2>Coming Next</h2>
+
+                    <p>
+                        Join the waitlist and tell us what you want most.
+                        Early members get first access and early pricing.
+                    </p>
+                </div>
+
+                <div class="feature-grid">
+
+                    <div class="feature-card">
+                        <div class="feature-icon">P</div>
+                        <h3>Guided Project Packs</h3>
+                        <p>
+                            Full briefs with step-by-step milestones, a solution
+                            outline and a portfolio write-up template.
+                        </p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">C</div>
+                        <h3>Live Cohort</h3>
+                        <p>
+                            A small group with live sessions, project feedback,
+                            CV and portfolio review.
+                        </p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">AI</div>
+                        <h3>Learn Data Analysis With AI</h3>
+                        <p>
+                            Use AI to write SQL and DAX, then learn to verify it
+                            so you never trust it blindly.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="waitlist-action">
+                    <a href="mailto:analystdatalab@outlook.com?subject=Waitlist&body=Hi%2C%20please%20add%20me%20to%20the%20waitlist.%0A%0AName%3A%0AWhat%20I%20want%20to%20learn%20most%3A" class="primary-button">
+                        Join the waitlist
+                    </a>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CAREERS -->
+
+        <section id="careers" class="career-section">
+
+            <div class="container career-container">
+
+                <h2>
+                    Build Skills for a Data Career
+                </h2>
+
+                <p>
+                    Analyst Data Lab helps aspiring data professionals move
+                    from learning concepts to applying them through practical
+                    projects and real-world problems.
+                </p>
+
+                <a
+                    href="mailto:analystdatalab@outlook.com"
+                    class="career-button"
+                >
+                    Contact Analyst Data Lab
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="container footer-container">
+
+            <div class="footer-brand">
+
+                <h3>Analyst Data Lab</h3>
+
+                <p>
+                    Practical data analytics education for people building
+                    real-world skills.
+                </p>
+
+
+                <div class="social-links">
+
+                    <a
+                        href="https://www.instagram.com/analystdatalab/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Instagram
+                    </a>
+
+                    <a
+                        href="https://www.tiktok.com/@analystdatalab"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        TikTok
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <a href="#learn">Learn</a>
+                <a href="#projects">Projects</a>
+                <a href="#resources">Resources</a>
+                <a href="#careers">Careers</a>
+                <a href="#about">About</a>
+
+                <a href="mailto:analystdatalab@outlook.com">
+                    Contact
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="container footer-bottom">
+
+            © 2026 Analyst Data Lab. All rights reserved.
+
+        </div>
+
+    </footer>
 
 </body>
 </html>
