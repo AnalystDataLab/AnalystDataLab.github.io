@@ -1,0 +1,436 @@
+<title>ADL Enquiry Desk</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: left rail (desktop) or bottom tabs (phone). Inbox = list + detail with the workflow run;
+   New enquiry form; Dashboard of what the automation did; Settings for webhook URLs. */
+:root {
+  --bg: #f4f6f3; --surface: #ffffff; --surface-2: #e9eeea; --ink: #11201b; --ink-2: #4a5b54; --line: #d3dcd6;
+  --accent: #0b6b57; --accent-ink: #ffffff; --accent-soft: #d6ece4;
+  --human: #b4590f; --human-soft: #f7e4d2; --bad: #a33a2a; --bad-soft: #f4dcd6;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0c1512; --surface: #131f1b; --surface-2: #192a24; --ink: #e8f0ec; --ink-2: #9db0a8; --line: #25382f;
+    --accent: #3fc7a3; --accent-ink: #072019; --accent-soft: #16352c;
+    --human: #f0a25e; --human-soft: #3a2815; --bad: #f08a78; --bad-soft: #3a1d18; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0c1512; --surface: #131f1b; --surface-2: #192a24; --ink: #e8f0ec; --ink-2: #9db0a8; --line: #25382f;
+  --accent: #3fc7a3; --accent-ink: #072019; --accent-soft: #16352c;
+  --human: #f0a25e; --human-soft: #3a2815; --bad: #f08a78; --bad-soft: #3a1d18; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 0.95rem/1.5 var(--font-body); -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; line-height: 1.15; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+button, input, textarea, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.mono { font-family: var(--font-mono); }
+
+.app { height: 100%; display: grid; grid-template-columns: 224px minmax(0, 1fr); }
+.rail { border-right: 1px solid var(--line); background: var(--surface); display: flex; flex-direction: column; padding: 18px 12px; gap: 6px; min-height: 0;
+  padding-left: max(12px, env(safe-area-inset-left, 0px)); }
+.brand { display: flex; align-items: center; gap: 10px; padding: 4px 8px 16px; font: 700 1rem/1.1 var(--font-display); }
+.brand svg { width: 26px; height: 26px; flex: none; }
+.brand small { display: block; font: 400 0.7rem/1.2 var(--font-mono); color: var(--ink-2); margin-top: 3px; }
+.tab { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; border: 0; background: none; cursor: pointer; text-align: left; color: var(--ink-2); font-weight: 500; width: 100%; }
+.tab svg { width: 18px; height: 18px; flex: none; }
+.tab:hover { background: var(--surface-2); color: var(--ink); }
+.tab[aria-current="page"] { background: var(--accent-soft); color: var(--accent); }
+.tab .count { margin-left: auto; background: var(--human); color: #fff; font: 600 0.7rem/1 var(--font-mono); padding: 4px 7px; border-radius: 999px; }
+.tab .count[hidden] { display: none; }
+.rail .spacer { flex: 1; }
+.mode { font: 500 0.72rem/1.3 var(--font-mono); color: var(--ink-2); padding: 10px 12px; border: 1px dashed var(--line); border-radius: 10px; }
+.mode b { color: var(--human); font-weight: 500; }
+.mode.live b { color: var(--accent); }
+
+main { min-width: 0; min-height: 0; overflow: auto; padding: 24px; padding-right: max(24px, env(safe-area-inset-right, 0px)); }
+.page-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+.page-head h1 { font-size: 1.7rem; }
+.page-head p { color: var(--ink-2); margin-top: 4px; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 10px; padding: 11px 16px; font-weight: 600; cursor: pointer; }
+.btn:hover { filter: brightness(1.08); }
+.btn:disabled { opacity: .5; cursor: not-allowed; filter: none; }
+.btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.btn.ghost:hover { background: var(--surface-2); }
+.btn.danger { background: transparent; color: var(--bad); border: 1px solid var(--bad); }
+.btn.danger:hover { background: var(--bad-soft); }
+.btn.sm { padding: 8px 12px; font-size: 0.85rem; }
+
+.pill { display: inline-flex; align-items: center; gap: 6px; font: 500 0.7rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: .05em; padding: 5px 8px; border-radius: 6px; background: var(--surface-2); color: var(--ink-2); white-space: nowrap; }
+.pill.pending { background: var(--human-soft); color: var(--human); }
+.pill.sent { background: var(--accent-soft); color: var(--accent); }
+.pill.rejected { background: var(--bad-soft); color: var(--bad); }
+.pill.drafting { background: var(--surface-2); color: var(--ink-2); }
+
+/* inbox */
+.split { display: grid; grid-template-columns: minmax(280px, 380px) minmax(0, 1fr); gap: 16px; align-items: start; }
+.list { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.filters { display: flex; gap: 6px; padding: 10px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.filters button { border: 1px solid var(--line); background: none; border-radius: 999px; padding: 6px 12px; font-size: 0.82rem; cursor: pointer; color: var(--ink-2); }
+.filters button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.row { display: grid; gap: 4px; padding: 14px 16px; border: 0; border-top: 1px solid var(--line); background: none; width: 100%; text-align: left; cursor: pointer; }
+.row:first-of-type { border-top: 0; }
+.row:hover { background: var(--surface-2); }
+.row[aria-selected="true"] { background: var(--accent-soft); }
+.row .top { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.row b { font-weight: 600; }
+.row .msg { color: var(--ink-2); font-size: 0.88rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.row .meta { font: 400 0.72rem/1.2 var(--font-mono); color: var(--ink-2); display: flex; gap: 10px; flex-wrap: wrap; }
+.empty { padding: 32px 20px; text-align: center; color: var(--ink-2); }
+
+.detail { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: grid; gap: 20px; min-width: 0; }
+.detail .who { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: start; }
+.detail h2 { font-size: 1.3rem; }
+.detail .sub { font: 400 0.78rem/1.4 var(--font-mono); color: var(--ink-2); margin-top: 4px; }
+.bubble { background: var(--surface-2); border-radius: 12px; padding: 14px 16px; }
+.label { font: 500 0.72rem/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 8px; display: block; }
+textarea, input[type=text], input[type=url], select { width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; }
+textarea { min-height: 120px; resize: vertical; line-height: 1.5; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.flags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tagc { font: 500 0.72rem/1 var(--font-mono); padding: 6px 9px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); }
+.tagc.hu { background: var(--human-soft); color: var(--human); }
+.run { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.run li { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 8px 0; position: relative; }
+.run li::before { content: ""; position: absolute; left: 10px; top: 30px; bottom: -8px; width: 2px; background: var(--line); }
+.run li:last-child::before { display: none; }
+.dot { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--line); background: var(--surface); display: grid; place-items: center; z-index: 1; }
+.dot svg { width: 12px; height: 12px; }
+.run li.done .dot { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.run li.active .dot { border-color: var(--human); animation: pulse 1.2s ease infinite; }
+.run li.skip { color: var(--ink-2); text-decoration: line-through; }
+.run li.skip .dot { border-style: dashed; }
+.run .n { font-weight: 500; }
+.run .t { font: 400 0.74rem/1 var(--font-mono); color: var(--ink-2); }
+@keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--human) 40%, transparent); } 50% { box-shadow: 0 0 0 6px transparent; } }
+.payload { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px; font: 400 0.78rem/1.5 var(--font-mono); white-space: pre-wrap; word-break: break-word; }
+.back { display: none; }
+@media (max-width: 900px) {
+  .split { grid-template-columns: minmax(0, 1fr); }
+  .split.has-sel .list { display: none; }
+  .split:not(.has-sel) .detail { display: none; }
+  .back { display: inline-flex; }
+}
+
+/* forms */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; max-width: 640px; display: grid; gap: 16px; }
+.field { display: grid; gap: 6px; }
+.field > span { font-weight: 500; font-size: 0.88rem; }
+.field small { color: var(--ink-2); font-size: 0.8rem; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 560px) { .two { grid-template-columns: minmax(0, 1fr); } }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 7px 12px; font-size: 0.82rem; cursor: pointer; color: var(--ink-2); }
+.chips button:hover { background: var(--surface-2); color: var(--ink); }
+.switch { display: flex; gap: 10px; align-items: center; }
+.switch input { width: 18px; height: 18px; accent-color: var(--accent); }
+.note { font: 400 0.78rem/1.5 var(--font-mono); color: var(--ink-2); }
+.note.err { color: var(--bad); }
+
+/* dashboard */
+.kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+.kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+.kpi .n { font: 700 1.9rem/1 var(--font-display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.kpi .n.hu { color: var(--human); }
+.kpi .l { color: var(--ink-2); font-size: 0.82rem; margin-top: 6px; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; min-width: 0; }
+.hbar { display: grid; grid-template-columns: 90px minmax(0, 1fr) 28px; gap: 10px; align-items: center; margin-bottom: 10px; font-size: 0.88rem; }
+.hbar .track { background: var(--surface-2); border-radius: 6px; height: 14px; overflow: hidden; }
+.hbar .fill { background: var(--accent); height: 100%; border-radius: 6px; }
+.hbar .fill.hu { background: var(--human); }
+.hbar .v { font: 500 0.82rem/1 var(--font-mono); text-align: right; }
+.log { list-style: none; margin: 0; padding: 0; font: 400 0.8rem/1.45 var(--font-mono); }
+.log li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); }
+.log li:first-child { border-top: 0; padding-top: 0; }
+.log time { color: var(--ink-2); }
+.log .hu { color: var(--human); }
+@media (max-width: 1000px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .kpis .kpi:last-child { grid-column: 1 / -1; } .grid2 { grid-template-columns: minmax(0, 1fr); } }
+
+/* phone: bottom tabs */
+@media (max-width: 760px) {
+  .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+  .rail { order: 2; flex-direction: row; border-right: 0; border-top: 1px solid var(--line); padding: 6px max(6px, env(safe-area-inset-right, 0px)) 6px max(6px, env(safe-area-inset-left, 0px)); gap: 2px; }
+  .rail .brand, .rail .spacer, .rail .mode { display: none; }
+  .tab { flex-direction: column; gap: 3px; padding: 8px 4px; font-size: 0.7rem; text-align: center; position: relative; justify-content: center; }
+  .tab .count { position: absolute; top: 2px; right: 22%; margin: 0; }
+  main { padding: 16px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .page-head h1 { font-size: 1.4rem; }
+}
+.toast { position: fixed; left: 50%; bottom: calc(80px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 11px 16px; border-radius: 10px; font-size: 0.88rem; z-index: 50; max-width: calc(100% - 32px); }
+@media (min-width: 761px) { .toast { bottom: 24px; } }
+@media (prefers-reduced-motion: reduce) { .run li.active .dot { animation: none; } }
+</style>
+
+<div class="app">
+  <nav class="rail" aria-label="Main">
+    <div class="brand">
+      <svg viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="6" fill="var(--accent)"/><path d="M6 18 L10.5 12 L14 15 L20 7" fill="none" stroke="var(--accent-ink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div>Enquiry Desk<small>Analyst Data Lab</small></div>
+    </div>
+    <button class="tab" data-view="inbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/></svg>Inbox<span class="count" id="badge" hidden>0</span></button>
+    <button class="tab" data-view="new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>New enquiry</button>
+    <button class="tab" data-view="dash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Dashboard</button>
+    <button class="tab" data-view="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</button>
+    <div class="spacer"></div>
+    <div class="mode" id="mode"></div>
+  </nav>
+  <main id="main" tabindex="-1"></main>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(function () {
+  var KEY = "adl-enquiry-desk-v2";
+  var $ = function (s, e) { return (e || document).querySelector(s); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var STEPS = [
+    { n: "Webhook", d: "Enquiry received" },
+    { n: "Edit Fields", d: "Cleaned and tagged" },
+    { n: "Basic LLM Chain", d: "Gemini drafts the reply" },
+    { n: "If", d: "Needs a person?" },
+    { n: "Send message and wait", d: "Approval requested" },
+    { n: "If1", d: "Approved?" },
+    { n: "Send an Email", d: "Reply sent to customer" }
+  ];
+  var DEFAULT_CFG = { biz: "Sunbright Solar", pricing: "A 5kVA system with a 10kWh battery starts from ₦3.8m installed", webhook: "", approveUrl: "", live: false };
+
+  function at(h, m, daysAgo) { var d = new Date(); d.setDate(d.getDate() - (daysAgo || 0)); d.setHours(h, m, 0, 0); return d.toISOString(); }
+  function seed() {
+    var base = [
+      { name: "Tolu Adeyemi", contact: "tolu.a@example.com", channel: "WhatsApp", message: "Hi, how much for a 5kVA solar setup for a 3 bedroom flat in Lekki? I want it done before January.", t: at(0, 14), status: "pending" },
+      { name: "Chioma Eze", contact: "chioma.e@example.com", channel: "Web chat", message: "Can someone visit to survey my roof this week? I'm in Ikeja.", t: at(1, 58), status: "pending" },
+      { name: "Bashir Musa", contact: "bashir.m@example.com", channel: "Email", message: "My inverter has been beeping since Monday and the engineer hasn't come. I want a refund.", t: at(3, 40), status: "pending" },
+      { name: "Grace Okon", contact: "grace.o@example.com", channel: "WhatsApp", message: "What's the cost for a small shop, just lights and a fridge?", t: at(6, 15), status: "sent", sentAt: at(6, 31) },
+      { name: "Femi Balogun", contact: "femi.b@example.com", channel: "Web chat", message: "Do you offer financing? Not sure it's affordable.", t: at(7, 2), status: "sent", sentAt: at(7, 20) },
+      { name: "Ada Nwosu", contact: "ada.n@example.com", channel: "WhatsApp", message: "Sorry wrong number", t: at(22, 41, 1), status: "rejected" }
+    ];
+    var cfg = JSON.parse(JSON.stringify(DEFAULT_CFG));
+    var list = base.map(function (b, i) {
+      var a = analyse(b.message, cfg);
+      var stage = b.status === "pending" ? 4 : b.status === "sent" ? 7 : 6;
+      var row = { id: "e" + (i + 1), name: b.name, contact: b.contact, channel: b.channel, message: b.message, receivedAt: b.t, intent: a.intent, score: a.score, urgent: a.urgent, draft: "", status: b.status, stage: stage, sentAt: b.sentAt || null, log: [] };
+      row.draft = makeDraft(row, cfg);
+      return row;
+    });
+    return { cfg: cfg, enquiries: list, seq: 7 };
+  }
+
+  /* Demo "AI": keyword rules standing in for the Gemini chain, so the app works without n8n. */
+  function analyse(msg, cfg) {
+    var m = msg.toLowerCase(), first = "";
+    var intent = "General", score = 40, urgent = false;
+    if (/refund|complain|not working|beeping|broken|angry|worst|still waiting|hasn't come/.test(m)) { intent = "Complaint"; score = 20; urgent = true; }
+    else if (/visit|survey|book|appointment|inspect|come over/.test(m)) { intent = "Booking"; score = 78; }
+    else if (/how much|cost|price|quote|afford|financ/.test(m)) { intent = "Pricing"; score = 66; }
+    else if (/wrong number|ignore|test/.test(m)) { intent = "Spam"; score = 2; }
+    if (/before (jan|dec|next)|this week|asap|urgent|today/.test(m)) score += 14;
+    if (/own|my house|my flat|my shop/.test(m)) score += 6;
+    score = Math.max(1, Math.min(99, score));
+    return { intent: intent, score: score, urgent: urgent, draft: "" };
+  }
+  function makeDraft(e, cfg) {
+    var n = (e.name || "there").split(" ")[0], b = cfg.biz;
+    if (e.intent === "Pricing") return "Hello " + n + "! Thanks for contacting " + b + ". " + cfg.pricing + ". Prices depend on your load, so a short survey gives you an exact quote. Would you like us to book a free visit? Reply with a day that suits you.";
+    if (e.intent === "Booking") return "Hi " + n + ", we'd be happy to arrange that. Our engineer has slots on Thursday at 10:00 and Friday at 14:00. Which works for you? Please also send your address so we can confirm travel time.";
+    if (e.intent === "Complaint") return "Hi " + n + ", I'm sorry about this and I understand the frustration. I've flagged your message to our service manager, who will call you today. Could you reply with your invoice or order number so they have everything to hand?";
+    if (e.intent === "Spam") return "Hello, thanks for your message. If you meant to reach " + b + ", tell us what you need and we'll help.";
+    return "Hello " + n + "! Thanks for reaching out to " + b + ". To point you to the right person, could you tell us a little more about what you need and when you'd like it done?";
+  }
+
+  var S, view = "inbox", sel = null, filter = "all", flash = "";
+  function load() { try { var r = localStorage.getItem(KEY); if (r) { var o = JSON.parse(r); if (o && o.enquiries) { o.cfg = Object.assign({}, DEFAULT_CFG, o.cfg); return o; } } } catch (e) {} return seed(); }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  S = load();
+
+  function hhmm(iso) { var d = new Date(iso); return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }
+  function dayLabel(iso) { var d = new Date(iso), t = new Date(); return d.toDateString() === t.toDateString() ? "Today" : "Yesterday"; }
+  function byId(id) { return S.enquiries.filter(function (e) { return e.id === id; })[0]; }
+  function pendingCount() { return S.enquiries.filter(function (e) { return e.status === "pending"; }).length; }
+  function toast(t) { var el = $("#toast"); el.textContent = t; el.hidden = false; clearTimeout(toast._t); toast._t = setTimeout(function () { el.hidden = true; }, 2600); }
+  function addLog(e, text) { e.log = e.log || []; e.log.unshift({ t: new Date().toISOString(), text: text }); }
+
+  var ICON_CHECK = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5l2.5 2.5L10 3.5"/></svg>';
+
+  function renderRail() {
+    document.querySelectorAll(".tab").forEach(function (b) { if (b.dataset.view === view) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
+    var c = pendingCount(), bd = $("#badge"); bd.textContent = c; bd.hidden = c === 0;
+    var m = $("#mode");
+    m.className = "mode" + (S.cfg.live ? " live" : "");
+    m.innerHTML = S.cfg.live ? "Mode: <b>Live n8n</b><br>Sending to your webhook" : "Mode: <b>Demo</b><br>Sample data, no n8n needed";
+  }
+
+  /* ---------- inbox ---------- */
+  function statusPill(s) { var t = { pending: "Awaiting approval", sent: "Sent", rejected: "Rejected", drafting: "AI drafting" }[s]; return '<span class="pill ' + s + '">' + t + "</span>"; }
+  function renderInbox() {
+    var items = S.enquiries.slice().sort(function (a, b) { return new Date(b.receivedAt) - new Date(a.receivedAt); });
+    if (filter !== "all") items = items.filter(function (e) { return e.status === filter || (filter === "pending" && e.status === "drafting"); });
+    if (sel && !byId(sel)) sel = null;
+    var rows = items.map(function (e) {
+      return '<button class="row" data-id="' + e.id + '" aria-selected="' + (sel === e.id) + '"><div class="top"><b>' + esc(e.name) + "</b>" + statusPill(e.status) + '</div><div class="msg">' + esc(e.message) + '</div><div class="meta"><span>' + dayLabel(e.receivedAt) + " " + hhmm(e.receivedAt) + "</span><span>" + esc(e.channel) + "</span><span>" + esc(e.intent) + "</span></div></button>";
+    }).join("") || '<div class="empty">Nothing here yet.</div>';
+    var fl = [["all", "All"], ["pending", "Needs approval"], ["sent", "Sent"], ["rejected", "Rejected"]].map(function (f) { return '<button data-f="' + f[0] + '" aria-pressed="' + (filter === f[0]) + '">' + f[1] + "</button>"; }).join("");
+    $("#main").innerHTML =
+      '<div class="page-head"><div><h1>Inbox</h1><p>Every enquiry the automation has handled. Approve the drafts that need a person.</p></div><button class="btn sm" data-go="new">New enquiry</button></div>' +
+      '<div class="split' + (sel ? " has-sel" : "") + '"><div class="list"><div class="filters">' + fl + "</div>" + rows + "</div>" + (sel ? renderDetail(byId(sel)) : '<div class="detail"><div class="empty">Select an enquiry to see the AI draft and the workflow run.</div></div>') + "</div>";
+  }
+  function renderDetail(e) {
+    var steps = STEPS.map(function (s, i) {
+      var cls = "", mark = "";
+      if (e.status === "rejected" && i === 6) { cls = "skip"; }
+      else if (i < e.stage) { cls = "done"; mark = ICON_CHECK; }
+      else if (i === e.stage) { cls = "active"; }
+      var d = s.d;
+      if (i === 3 && i < e.stage) d = e.urgent ? "Yes: complaint, route to a person" : "Routed to approval";
+      if (i === 5 && i < e.stage) d = e.status === "sent" ? "approved: true" : "approved: false";
+      return '<li class="' + cls + '"><span class="dot">' + mark + '</span><span><span class="n">' + s.n + '</span><br><span class="t">' + d + "</span></span><span></span></li>";
+    }).join("");
+    var canAct = e.status === "pending";
+    var draftBox = e.status === "drafting" ? '<p class="note">Gemini is writing the reply…</p>' :
+      '<label class="label" for="draft">AI draft' + (canAct ? " (edit before approving)" : "") + '</label><textarea id="draft" ' + (canAct ? "" : "readonly") + ">" + esc(e.draft) + "</textarea>";
+    var payload = e.status === "sent" ? '\n{ "approved": true,\n  "respondedAt": "' + e.sentAt + '" }' : e.status === "rejected" ? '\n{ "approved": false,\n  "respondedAt": "' + (e.rejectedAt || e.receivedAt) + '" }' : "";
+    return '<div class="detail"><div><button class="btn ghost sm back" data-back style="margin-bottom:12px">← Inbox</button>' +
+      '<div class="who"><div><h2>' + esc(e.name) + '</h2><div class="sub">' + esc(e.channel) + " · " + esc(e.contact) + " · " + dayLabel(e.receivedAt) + " " + hhmm(e.receivedAt) + "</div></div>" + statusPill(e.status) + "</div></div>" +
+      '<div><span class="label">Customer message</span><div class="bubble">' + esc(e.message) + "</div></div>" +
+      '<div class="flags"><span class="tagc">Intent: ' + esc(e.intent) + '</span><span class="tagc">Lead score ' + e.score + "</span>" + (e.urgent ? '<span class="tagc hu">Needs a person</span>' : "") + "</div>" +
+      "<div>" + draftBox + "</div>" +
+      (canAct ? '<div class="actions"><button class="btn" data-approve="' + e.id + '">Approve and send email</button><button class="btn danger" data-reject="' + e.id + '">Reject</button></div>' : "") +
+      (payload ? '<div><span class="label">Result sent back to the workflow</span><div class="payload">' + esc(payload.trim()) + "</div></div>" : "") +
+      (e.note ? '<p class="note">' + esc(e.note) + "</p>" : "") +
+      '<div><span class="label">Workflow run</span><ul class="run">' + steps + "</ul></div></div>";
+  }
+
+  /* ---------- new enquiry ---------- */
+  var SAMPLES = [
+    ["Pricing", "Hi, how much would it cost to power a 2 bedroom flat? I need it before the end of the month."],
+    ["Booking", "Can your engineer visit on Saturday to survey the roof?"],
+    ["Complaint", "My panels stopped working and I still haven't heard back. I want a refund."]
+  ];
+  function renderNew() {
+    $("#main").innerHTML =
+      '<div class="page-head"><div><h1>New enquiry</h1><p>Send a test enquiry through the automation and watch it run.</p></div></div>' +
+      '<form class="card" id="newform" autocomplete="off">' +
+      '<div class="two"><label class="field"><span>Name</span><input type="text" id="f-name" value="Kemi Adebayo" required></label>' +
+      '<label class="field"><span>Email</span><input type="text" id="f-contact" value="kemi@example.com" required></label></div>' +
+      '<label class="field"><span>Channel</span><select id="f-channel"><option>WhatsApp</option><option>Web chat</option><option>Email</option><option>Voice</option></select></label>' +
+      '<label class="field"><span>Message</span><textarea id="f-message" required>Hi, how much for a 5kVA solar setup? I need it done before January.</textarea></label>' +
+      '<div class="field"><span>Try a sample</span><div class="chips">' + SAMPLES.map(function (s, i) { return '<button type="button" data-sample="' + i + '">' + s[0] + "</button>"; }).join("") + "</div></div>" +
+      '<div class="actions"><button class="btn" type="submit" id="f-submit">Send to automation</button></div>' +
+      '<p class="note' + '" id="f-note">' + (S.cfg.live ? "Live mode: this posts to your n8n webhook." : "Demo mode: the AI reply is simulated on this device.") + "</p></form>";
+  }
+  function submitNew() {
+    var e = { id: "e" + (S.seq++), name: $("#f-name").value.trim() || "Customer", contact: $("#f-contact").value.trim(), channel: $("#f-channel").value, message: $("#f-message").value.trim(), receivedAt: new Date().toISOString(), status: "drafting", stage: 2, draft: "", log: [], sentAt: null };
+    if (!e.message) return;
+    var a = analyse(e.message, S.cfg); e.intent = a.intent; e.score = a.score; e.urgent = a.urgent;
+    S.enquiries.push(e); addLog(e, "Enquiry received from " + e.channel); save();
+    sel = e.id; filter = "all"; view = "inbox"; render();
+    finishDraft(e);
+  }
+  function finishDraft(e) {
+    function done(text, note) {
+      e.draft = text; e.status = "pending"; e.stage = 4; if (note) e.note = note;
+      addLog(e, "AI draft ready" + (e.urgent ? ", flagged for a person" : "")); save(); render();
+    }
+    if (S.cfg.live && S.cfg.webhook) {
+      var t0 = Date.now();
+      fetch(S.cfg.webhook, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ customer_name: e.name, email: e.contact, phone: "", channel: e.channel, message: e.message, receivedAt: e.receivedAt }) })
+        .then(function (r) { return r.text().then(function (t) { return { ok: r.ok, t: t }; }); })
+        .then(function (r) {
+          var txt = ""; try { var j = JSON.parse(r.t); var o = Array.isArray(j) ? j[0] : j; txt = o.reply || o.output || o.text || o.response || (o.data && (o.data.reply || o.data.text)) || ""; } catch (x) { txt = r.t; }
+          if (!r.ok) throw new Error("HTTP error from webhook");
+          if (txt && typeof txt === "string" && txt.length > 2) done(txt, "Reply returned by your n8n workflow in " + Math.round((Date.now() - t0) / 1000) + "s.");
+          else done(makeDraft(e, S.cfg), "Your workflow accepted the enquiry and will email the AI draft for approval. A sample draft is shown here.");
+        })
+        .catch(function () { done(makeDraft(e, S.cfg), "Could not reach your webhook from the browser (check the URL and the Allowed Origins setting). A sample draft is shown instead."); });
+    } else {
+      setTimeout(function () { done(makeDraft(e, S.cfg)); }, 1500);
+    }
+  }
+  function decide(id, ok) {
+    var e = byId(id); if (!e) return;
+    var ta = $("#draft"); if (ta && ok) e.draft = ta.value;
+    var now = new Date().toISOString();
+    if (ok) { e.status = "sent"; e.stage = 7; e.sentAt = now; addLog(e, "Approved by a person, email sent to " + e.contact); }
+    else { e.status = "rejected"; e.stage = 6; e.rejectedAt = now; addLog(e, "Rejected by a person, nothing sent"); }
+    save(); render();
+    toast(ok ? (S.cfg.live ? "Approved. Email goes out through your workflow." : "Approved. Email sent (demo).") : "Rejected. Nothing was sent.");
+    if (S.cfg.live && S.cfg.approveUrl) {
+      fetch(S.cfg.approveUrl, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: e.id, approved: ok, reply: e.draft, respondedAt: now }) }).catch(function () { toast("Saved here, but your approval webhook could not be reached."); });
+    }
+  }
+
+  /* ---------- dashboard ---------- */
+  function renderDash() {
+    var E = S.enquiries, total = E.length;
+    var sent = E.filter(function (e) { return e.status === "sent"; }).length;
+    var pend = pendingCount();
+    var rej = E.filter(function (e) { return e.status === "rejected"; }).length;
+    var after = E.filter(function (e) { var h = new Date(e.receivedAt).getHours(); return h < 8 || h >= 18; }).length;
+    var intents = {}; E.forEach(function (e) { intents[e.intent] = (intents[e.intent] || 0) + 1; });
+    var keys = Object.keys(intents).sort(function (a, b) { return intents[b] - intents[a]; });
+    var mx = Math.max.apply(null, keys.map(function (k) { return intents[k]; }).concat([1]));
+    var bars = keys.map(function (k) { return '<div class="hbar"><span>' + k + '</span><div class="track"><div class="fill' + (k === "Complaint" ? " hu" : "") + '" style="width:' + Math.round(intents[k] / mx * 100) + '%"></div></div><span class="v">' + intents[k] + "</span></div>"; }).join("");
+    var logs = []; E.forEach(function (e) { (e.log || []).forEach(function (l) { logs.push({ t: l.t, text: e.name + ": " + l.text }); }); });
+    E.forEach(function (e) { if (!(e.log || []).length) logs.push({ t: e.receivedAt, text: e.name + ": Enquiry answered with AI draft" + (e.status === "sent" ? ", approved and sent" : "") }); });
+    logs.sort(function (a, b) { return new Date(b.t) - new Date(a.t); });
+    var lh = logs.slice(0, 7).map(function (l) { return '<li><time>' + hhmm(l.t) + "</time><span" + (/Rejected|flagged/.test(l.text) ? ' class="hu"' : "") + ">" + esc(l.text) + "</span></li>"; }).join("");
+    $("#main").innerHTML =
+      '<div class="page-head"><div><h1>Dashboard</h1><p>What the automation did, in one view.</p></div></div>' +
+      '<div class="kpis"><div class="kpi"><div class="n">' + total + '</div><div class="l">Enquiries handled</div></div><div class="kpi"><div class="n">' + after + '</div><div class="l">Arrived outside office hours</div></div><div class="kpi"><div class="n">' + sent + '</div><div class="l">Replies sent</div></div><div class="kpi"><div class="n hu">' + pend + '</div><div class="l">Waiting for a person</div></div><div class="kpi"><div class="n">' + rej + '</div><div class="l">Rejected drafts</div></div></div>' +
+      '<div class="grid2"><div class="panel"><span class="label">Enquiries by type</span>' + bars + '</div><div class="panel"><span class="label">Latest activity</span><ul class="log">' + lh + "</ul></div></div>";
+  }
+
+  /* ---------- settings ---------- */
+  function renderSettings() {
+    var c = S.cfg;
+    $("#main").innerHTML =
+      '<div class="page-head"><div><h1>Settings</h1><p>Make the demo yours, then connect your n8n workflow.</p></div></div>' +
+      '<form class="card" id="setform" autocomplete="off">' +
+      '<label class="field"><span>Business name used in drafts</span><input type="text" id="s-biz" value="' + esc(c.biz) + '"></label>' +
+      '<label class="field"><span>Pricing line used in demo drafts</span><input type="text" id="s-pricing" value="' + esc(c.pricing) + '"></label>' +
+      '<label class="field"><span>n8n webhook URL (production)</span><input type="url" id="s-webhook" value="' + esc(c.webhook) + '" placeholder="https://your-n8n.app.n8n.cloud/webhook/…"><small>Posts customer_name, email, phone, message and channel as JSON, the fields your workflow reads. Optional: return a field called reply to show your AI text here.</small></label>' +
+      '<label class="field"><span>Approval webhook URL (optional)</span><input type="url" id="s-approve" value="' + esc(c.approveUrl) + '" placeholder="https://…"><small>Called with approved: true or false when you press Approve or Reject.</small></label>' +
+      '<label class="switch"><input type="checkbox" id="s-live"' + (c.live ? " checked" : "") + '><span>Live mode: use my webhook instead of the demo</span></label>' +
+      '<p class="note">For live mode in a browser, set Allowed Origins on the n8n Webhook node to the address where this page is hosted.</p>' +
+      '<div class="actions"><button class="btn" type="submit">Save settings</button><button class="btn ghost" type="button" id="reset">Reset sample data</button></div></form>';
+  }
+
+  function render() {
+    renderRail();
+    if (view === "inbox") renderInbox(); else if (view === "new") renderNew(); else if (view === "dash") renderDash(); else renderSettings();
+  }
+
+  document.addEventListener("click", function (ev) {
+    var t = ev.target.closest("button"); if (!t) return;
+    if (t.dataset.view) { view = t.dataset.view; if (view !== "inbox") sel = sel; render(); $("#main").scrollTop = 0; return; }
+    if (t.dataset.go) { view = t.dataset.go; render(); return; }
+    if (t.dataset.f) { filter = t.dataset.f; sel = null; render(); return; }
+    if (t.classList.contains("row")) { sel = t.dataset.id; render(); $("#main").scrollTop = 0; return; }
+    if (t.dataset.back !== undefined) { sel = null; render(); return; }
+    if (t.dataset.approve) { decide(t.dataset.approve, true); return; }
+    if (t.dataset.reject) { decide(t.dataset.reject, false); return; }
+    if (t.dataset.sample) { var s = SAMPLES[+t.dataset.sample]; $("#f-message").value = s[1]; return; }
+    if (t.id === "reset") { S = seed(); sel = null; save(); render(); toast("Sample data restored."); }
+  });
+  document.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (ev.target.id === "newform") submitNew();
+    if (ev.target.id === "setform") {
+      S.cfg.biz = $("#s-biz").value.trim() || DEFAULT_CFG.biz; S.cfg.pricing = $("#s-pricing").value.trim();
+      S.cfg.webhook = $("#s-webhook").value.trim(); S.cfg.approveUrl = $("#s-approve").value.trim();
+      S.cfg.live = $("#s-live").checked && !!S.cfg.webhook;
+      if ($("#s-live").checked && !S.cfg.webhook) toast("Add a webhook URL to use live mode."); else toast("Settings saved.");
+      save(); render();
+    }
+  });
+  render();
+})();
+</script>
