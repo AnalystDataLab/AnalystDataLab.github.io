@@ -1,0 +1,513 @@
+<title>Analyst Data Lab</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: sticky slim header, split hero (copy left, live WhatsApp conversation right),
+   then problem timeline, flow, included list, example dashboard, closing call to action. */
+:root {
+  --bg: #f4f6f3;
+  --surface: #ffffff;
+  --surface-2: #e9eeea;
+  --ink: #11201b;
+  --ink-2: #4a5b54;
+  --line: #d3dcd6;
+  --accent: #0b6b57;
+  --accent-ink: #ffffff;
+  --accent-soft: #d6ece4;
+  --human: #b4590f;
+  --human-soft: #f7e4d2;
+  --bad: #a33a2a;
+  --bad-soft: #f4dcd6;
+  --bubble-in: #ffffff;
+  --bubble-out: #d6ece4;
+  --chat-bg: #e7ede8;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0c1512; --surface: #131f1b; --surface-2: #192a24; --ink: #e8f0ec; --ink-2: #9db0a8;
+    --line: #25382f; --accent: #3fc7a3; --accent-ink: #072019; --accent-soft: #16352c;
+    --human: #f0a25e; --human-soft: #3a2815; --bad: #f08a78; --bad-soft: #3a1d18;
+    --bubble-in: #1b2b25; --bubble-out: #16352c; --chat-bg: #0f1a16;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0c1512; --surface: #131f1b; --surface-2: #192a24; --ink: #e8f0ec; --ink-2: #9db0a8;
+  --line: #25382f; --accent: #3fc7a3; --accent-ink: #072019; --accent-soft: #16352c;
+  --human: #f0a25e; --human-soft: #3a2815; --bad: #f08a78; --bad-soft: #3a1d18;
+  --bubble-in: #1b2b25; --bubble-out: #16352c; --chat-bg: #0f1a16;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg); color: var(--ink);
+  font: 400 1rem/1.6 var(--font-body);
+  padding-block: 0;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  z-index: 30; background: var(--bg);
+}
+.wrap {
+  width: 100%; max-width: 1120px; margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.eyebrow {
+  font: 500 0.75rem/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent);
+}
+.mono { font-family: var(--font-mono); }
+
+/* header */
+header.site {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
+}
+header.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 700 1.05rem/1 var(--font-display); letter-spacing: -0.01em; }
+.brand svg { width: 26px; height: 26px; flex: none; }
+nav.links { display: flex; align-items: center; gap: 22px; font-size: 0.9rem; color: var(--ink-2); }
+nav.links a { text-decoration: none; }
+nav.links a:hover { color: var(--ink); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  background: var(--accent); color: var(--accent-ink); font: 600 0.95rem/1 var(--font-body);
+  padding: 14px 20px; border-radius: 10px; text-decoration: none; border: 0; cursor: pointer;
+}
+.btn:hover { filter: brightness(1.08); }
+.btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.btn.ghost:hover { background: var(--surface-2); filter: none; }
+.btn.small { padding: 10px 14px; font-size: 0.85rem; }
+@media (max-width: 760px) { nav.links a.hide-sm { display: none; } nav.links { gap: 12px; } }
+
+/* hero */
+.hero { padding-block: 64px 72px; }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 56px; align-items: center; }
+.hero h1 { font-size: clamp(2.3rem, 5.2vw, 3.9rem); margin-top: 18px; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero .lede { margin-top: 22px; font-size: 1.12rem; color: var(--ink-2); max-width: 52ch; }
+.hero .actions { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px; }
+.hero .facts { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 8px 22px; font: 400 0.82rem/1.4 var(--font-mono); color: var(--ink-2); }
+.hero .facts span::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-right: 8px; }
+@media (max-width: 900px) { .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 40px; } .hero { padding-block: 40px 48px; } }
+
+/* chat demo */
+.phone { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; max-width: 460px; width: 100%; margin-inline: auto; }
+.phone-top { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font: 700 0.8rem/1 var(--font-display); flex: none; }
+.phone-top b { display: block; font-size: 0.95rem; line-height: 1.2; }
+.phone-top small { color: var(--ink-2); font-size: 0.75rem; }
+.chat { background: var(--chat-bg); padding: 16px; display: flex; flex-direction: column; gap: 8px; min-height: 380px; }
+.msg { max-width: 82%; padding: 9px 12px; border-radius: 12px; font-size: 0.92rem; line-height: 1.45; position: relative; }
+.msg time { display: block; font: 400 0.68rem/1 var(--font-mono); color: var(--ink-2); margin-top: 5px; text-align: right; }
+.msg.in { align-self: flex-start; background: var(--bubble-in); border-top-left-radius: 3px; }
+.msg.out { align-self: flex-end; background: var(--bubble-out); border-top-right-radius: 3px; }
+.sys {
+  align-self: center; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px;
+  font: 500 0.7rem/1.2 var(--font-mono); margin-block: 4px;
+}
+.chip { padding: 5px 9px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--ink-2); }
+.chip.ok { background: var(--accent-soft); border-color: transparent; color: var(--accent); }
+.chip.hu { background: var(--human-soft); border-color: transparent; color: var(--human); }
+.chat > * { animation: rise .45s ease both; }
+.chat > *:nth-child(2) { animation-delay: .15s; } .chat > *:nth-child(3) { animation-delay: .3s; }
+.chat > *:nth-child(4) { animation-delay: .45s; } .chat > *:nth-child(5) { animation-delay: .6s; }
+.chat > *:nth-child(6) { animation-delay: .75s; } .chat > *:nth-child(7) { animation-delay: .9s; }
+.chat > *:nth-child(8) { animation-delay: 1.05s; }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.phone-note { padding: 10px 16px; font: 400 0.72rem/1.4 var(--font-mono); color: var(--ink-2); border-top: 1px solid var(--line); }
+
+/* sections */
+section.block { padding-block: 72px; border-top: 1px solid var(--line); }
+.head { max-width: 62ch; display: grid; gap: 14px; margin-bottom: 40px; }
+.head h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); }
+.head p { color: var(--ink-2); font-size: 1.05rem; }
+@media (max-width: 760px) { section.block { padding-block: 48px; } }
+
+/* offers */
+.offers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.offer { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: grid; gap: 12px; align-content: start; }
+.offer.start { border-color: var(--accent); }
+.offer h3 { font-size: 1.2rem; letter-spacing: -0.01em; }
+.offer p { color: var(--ink-2); font-size: 0.95rem; }
+.offer ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 0.92rem; }
+.offer li { display: flex; gap: 10px; }
+.offer li::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-top: 8px; }
+.offer a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.offer a:hover { text-decoration: underline; }
+.together { margin-top: 20px; padding: 16px 20px; border-radius: 12px; background: var(--accent-soft); color: var(--ink); font-size: 0.98rem; }
+@media (max-width: 900px) { .offers { grid-template-columns: minmax(0, 1fr); } }
+
+/* problem: two lanes */
+.lanes { display: grid; gap: 16px; }
+.lane { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+.lane h3 { font-size: 1.05rem; display: flex; align-items: center; gap: 10px; margin-bottom: 18px; letter-spacing: -0.01em; }
+.tag { font: 500 0.7rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: .06em; padding: 5px 8px; border-radius: 6px; }
+.tag.bad { background: var(--bad-soft); color: var(--bad); }
+.tag.good { background: var(--accent-soft); color: var(--accent); }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
+.steps li { border-top: 3px solid var(--line); padding-top: 10px; display: grid; gap: 4px; align-content: start; }
+.lane.bad .steps li:last-child { border-color: var(--bad); }
+.lane.good .steps li { border-color: var(--accent); }
+.steps .t { font: 500 0.85rem/1.2 var(--font-mono); }
+.lane.bad .steps li:nth-child(2) .t { color: var(--bad); }
+.steps .d { font-size: 0.9rem; color: var(--ink-2); line-height: 1.4; }
+.gap-note { margin-top: 18px; font: 400 0.82rem/1.5 var(--font-mono); color: var(--ink-2); }
+
+/* flow */
+.flow { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface); }
+.flow > div { padding: 20px 16px; border-right: 1px solid var(--line); display: grid; gap: 8px; align-content: start; }
+.flow > div:last-child { border-right: 0; background: var(--human-soft); }
+.flow b { font: 700 1rem/1.2 var(--font-display); }
+.flow span { font-size: 0.85rem; color: var(--ink-2); line-height: 1.4; }
+.flow .k { font: 500 0.68rem/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.flow > div:last-child .k { color: var(--human); }
+@media (max-width: 980px) {
+  .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .flow > div { border-bottom: 1px solid var(--line); }
+  .flow > div:nth-child(2n) { border-right: 0; }
+  .flow > div:nth-last-child(-n+2) { border-bottom: 0; }
+}
+@media (max-width: 480px) {
+  .flow { grid-template-columns: minmax(0, 1fr); }
+  .flow > div { border-right: 0; border-bottom: 1px solid var(--line) !important; }
+  .flow > div:last-child { border-bottom: 0 !important; }
+}
+
+/* included */
+.incl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; }
+.incl article { padding: 24px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; }
+.incl .ic { width: 40px; height: 40px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; }
+.incl .ic svg { width: 20px; height: 20px; }
+.incl h3 { font-size: 1.12rem; margin-bottom: 6px; letter-spacing: -0.01em; }
+.incl p { color: var(--ink-2); font-size: 0.95rem; }
+@media (max-width: 760px) { .incl { grid-template-columns: minmax(0, 1fr); } }
+
+/* dashboard */
+.dash { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.dash-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 14px 20px; border-bottom: 1px solid var(--line); font: 400 0.8rem/1.4 var(--font-mono); color: var(--ink-2); }
+.dash-top b { color: var(--ink); font-weight: 500; }
+.kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
+.kpis > div { padding: 18px 20px; border-right: 1px solid var(--line); }
+.kpis > div:last-child { border-right: 0; }
+.kpis .n { font: 700 1.9rem/1 var(--font-display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.kpis .l { font-size: 0.8rem; color: var(--ink-2); margin-top: 6px; }
+.kpis .n.hu { color: var(--human); }
+.dash-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.panel { padding: 20px; min-width: 0; }
+.panel + .panel { border-left: 1px solid var(--line); }
+.panel h3 { font: 500 0.75rem/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 16px; }
+.bars { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 3px; align-items: end; height: 150px; }
+.bars i { display: block; background: var(--accent); border-radius: 2px 2px 0 0; min-height: 3px; }
+.bars i.off { background: var(--human); }
+.axis { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 3px; margin-top: 6px; font: 400 0.62rem/1 var(--font-mono); color: var(--ink-2); text-align: center; }
+.axis span:nth-child(3n+1) { visibility: visible; } .axis span:not(:nth-child(6n+1)) { visibility: hidden; }
+.legend { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.8rem; color: var(--ink-2); }
+.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 7px; background: var(--accent); vertical-align: -1px; }
+.legend span.o::before { background: var(--human); }
+.log { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; font: 400 0.8rem/1.45 var(--font-mono); }
+.log li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); }
+.log li:first-child { border-top: 0; padding-top: 0; }
+.log time { color: var(--ink-2); }
+.log .hu { color: var(--human); }
+@media (max-width: 900px) {
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpis > div { border-bottom: 1px solid var(--line); }
+  .kpis > div:nth-child(2n) { border-right: 0; }
+  .kpis > div:last-child { grid-column: 1 / -1; border-bottom: 0; border-right: 0; }
+  .dash-body { grid-template-columns: minmax(0, 1fr); }
+  .panel + .panel { border-left: 0; border-top: 1px solid var(--line); }
+}
+.fine { margin-top: 14px; font: 400 0.76rem/1.4 var(--font-mono); color: var(--ink-2); }
+
+/* closing */
+.close { background: var(--accent); color: var(--accent-ink); }
+.close .wrap { padding-block: 72px; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+.close h2 { font-size: clamp(1.9rem, 4vw, 2.9rem); }
+.close p { margin-top: 14px; opacity: .88; max-width: 48ch; }
+.close .btn { background: var(--accent-ink); color: var(--accent); justify-self: start; }
+.close .list { display: grid; gap: 10px; font-size: 0.95rem; }
+.close .list div { display: flex; gap: 10px; }
+.close .list div::before { content: "→"; opacity: .7; }
+@media (max-width: 760px) { .close .wrap { grid-template-columns: minmax(0, 1fr); padding-block: 48px; } }
+footer { padding-block: 28px; font-size: 0.85rem; color: var(--ink-2); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+@media (prefers-reduced-motion: reduce) { .chat > * { animation: none; } html { scroll-behavior: auto; } }
+</style>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Analyst Data Lab home">
+      <svg viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="6" fill="var(--accent)"/><path d="M6 18 L10.5 12 L14 15 L20 7" fill="none" stroke="var(--accent-ink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Analyst Data Lab
+    </a>
+    <nav class="links" aria-label="Page sections">
+      <a class="hide-sm" href="#data">Data analysis</a>
+      <a class="hide-sm" href="#problem">AI and automation</a>
+      <a class="hide-sm" href="#included">What's included</a>
+      <a class="hide-sm" href="#dashboard">Dashboards</a>
+      <a class="btn small" href="#start">Get started</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">Data analysis and AI automation</div>
+        <h1>Turn messy business data into answers, then <em>automate the work that follows.</em></h1>
+        <p class="lede">Analyst Data Lab cleans and analyses your business data in Power BI, Excel and SQL. Then we build AI enquiry automation that answers routine questions, logs every enquiry and reminds you to follow up, with a person approving anything sensitive.</p>
+        <div class="actions">
+          <a class="btn" href="#start">Get started</a>
+          <a class="btn ghost" href="#data">See the services</a>
+        </div>
+        <div class="facts"><span>Power BI</span><span>Excel</span><span>SQL</span><span>Microsoft Fabric</span><span>AI enquiry automation</span></div>
+      </div>
+
+      <div class="phone" role="img" aria-label="Example WhatsApp conversation where an AI agent answers a midnight enquiry, qualifies the lead and books a visit">
+        <div class="phone-top">
+          <div class="avatar">SB</div>
+          <div><b>Sunbright Solar</b><small>AI assistant · online</small></div>
+        </div>
+        <div class="chat">
+          <div class="msg in">Hi, how much for a 5kVA solar setup for a 3 bedroom flat in Lekki?<time>00:14</time></div>
+          <div class="msg out">Hello! A 5kVA system with a 10kWh battery starts from ₦3.8m installed. Is the flat yours, or are you renting?<time>00:14</time></div>
+          <div class="msg in">I own it. I want it done before January<time>00:15</time></div>
+          <div class="sys"><span class="chip ok">Lead scored 86</span><span class="chip ok">Logged in CRM</span></div>
+          <div class="msg out">Good, we have install slots in December. Can our engineer visit on Thursday at 10:00 for a free survey?<time>00:15</time></div>
+          <div class="msg in">Yes please<time>00:16</time></div>
+          <div class="sys"><span class="chip ok">Visit booked: Thu 10:00</span><span class="chip">Reminder set: Wed 18:00</span></div>
+          <div class="sys"><span class="chip hu">Sales lead notified for the survey</span></div>
+        </div>
+        <div class="phone-note">Illustration of where this can go. WhatsApp, CRM and booking are planned add-ons, not part of the current service. Business, prices and times are illustrative.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="data">
+    <div class="wrap">
+      <div class="head">
+        <div class="eyebrow">Data analysis</div>
+        <h2>Start with the data you already have.</h2>
+        <p>Most businesses hold sales, stock and enquiry records they never get to use. We clean them, find what matters and put it in a report you can read in a minute.</p>
+      </div>
+      <div class="offers">
+        <div class="offer start">
+          <span class="tag good" style="justify-self:start">Start here</span>
+          <h3>Data clean-up and first dashboard</h3>
+          <p>Messy spreadsheets and exports become one clean dataset and a dashboard in Power BI or Excel.</p>
+          <ul><li>Cleaning, checking and fixing the data</li><li>A dashboard of the numbers that matter to you</li><li>A short walkthrough so your team can use it</li></ul>
+        </div>
+        <div class="offer">
+          <h3>Ongoing reporting</h3>
+          <p>A plain-language monthly report: what sold, who bought, which channel brought customers and what to do next.</p>
+          <ul><li>Built on SQL and Microsoft Fabric when your data is large</li><li>Refreshed every month</li><li>Questions answered by a real analyst</li></ul>
+        </div>
+        <div class="offer">
+          <h3>AI enquiry agent</h3>
+          <p>Answers routine website enquiries, logs each one in a sheet, reminds you to follow up, and sends anything sensitive to you for approval first.</p>
+          <ul><li>Uses only your own products, prices and FAQs</li><li>A person approves what matters</li><li>A log of every enquiry and reply</li></ul>
+          <a href="#problem">See how it works &rarr;</a>
+        </div>
+      </div>
+      <p class="together">Used together, the agent logs every enquiry and the monthly report shows which channels, products and times of day bring in customers.</p>
+    </div>
+  </section>
+
+  <section class="block" id="problem">
+    <div class="wrap">
+      <div class="head">
+        <div class="eyebrow">AI and automation: the problem</div>
+        <h2>Leads arrive at midnight and get answered at noon.</h2>
+        <p>Follow-ups depend on someone remembering. Good prospects go cold.</p>
+      </div>
+      <div class="lanes">
+        <div class="lane bad">
+          <h3><span class="tag bad">Today</span> One enquiry, handled by people</h3>
+          <ol class="steps">
+            <li><span class="t">00:14</span><span class="d">Prospect sends an enquiry online</span></li>
+            <li><span class="t">12:05</span><span class="d">First reply, almost 12 hours later</span></li>
+            <li><span class="t">Day 3</span><span class="d">Someone was meant to follow up</span></li>
+            <li><span class="t">Day 7</span><span class="d">Prospect bought from whoever answered first</span></li>
+          </ol>
+        </div>
+        <div class="lane good">
+          <h3><span class="tag good">With the system</span> Same enquiry</h3>
+          <ol class="steps">
+            <li><span class="t">00:14</span><span class="d">Prospect sends an enquiry online</span></li>
+            <li><span class="t">00:14</span><span class="d">Answered in seconds, from your own prices and FAQs</span></li>
+            <li><span class="t">00:16</span><span class="d">Classified, logged in a sheet, owner notified</span></li>
+            <li><span class="t">Wed 09:00</span><span class="d">Reminder sent to you if there is no reply</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="changes">
+    <div class="wrap">
+      <div class="head">
+        <div class="eyebrow">What changes</div>
+        <h2>Nothing waits for someone to wake up.</h2>
+        <p>Each enquiry moves through the same path, every time, on every channel. A person joins at the point where judgement is needed.</p>
+      </div>
+      <div class="flow">
+        <div><span class="k">Enquiry</span><b>Answered instantly</b><span>On your website now. WhatsApp and phone are planned add-ons.</span></div>
+        <div><span class="k">Questions</span><b>Classified</b><span>Intent and priority are worked out and recorded.</span></div>
+        <div><span class="k">Records</span><b>Logged in a sheet</b><span>Contact, message, priority and status are recorded. A CRM connection is available on request.</span></div>
+        <div><span class="k">Actions</span><b>Reviewed and sent</b><span>Replies, approvals and follow-up reminders run themselves. Booking and invoicing are planned add-ons.</span></div>
+        <div><span class="k">Persistence</span><b>Followed up</b><span>Reminders tell you when a prospect has gone quiet.</span></div>
+        <div><span class="k">Your team</span><b>Human steps in</b><span>Hot leads and tricky questions are handed over with the full history.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="included">
+    <div class="wrap">
+      <div class="head">
+        <div class="eyebrow">What's included</div>
+        <h2>The enquiry agent, the log and the follow-up, set up together.</h2>
+      </div>
+      <div class="incl">
+        <article>
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div>
+          <div><h3>AI enquiry agent for your website</h3><p>Customers send an enquiry through a form on your site and get a reply in seconds. WhatsApp and voice are planned add-ons.</p></div>
+        </article>
+        <article>
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg></div>
+          <div><h3>Uses only your own products, prices and FAQs</h3><p>Answers come only from the business information you supply. Anything outside it goes to you for approval.</p></div>
+        </article>
+        <article>
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="12" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8.3 7l7.4 4M8.3 17l7.4-4"/></svg></div>
+          <div><h3>Enquiry log and lead tracking</h3><p>Every enquiry is logged with priority, status and a follow-up date. A full CRM connection is available on request.</p></div>
+        </article>
+        <article>
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg></div>
+          <div><h3>Follow-up reminders</h3><p>You are reminded about unanswered enquiries, so no prospect goes cold.</p></div>
+        </article>
+        <article>
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
+          <div><h3>Booking and invoicing (planned add-on)</h3><p>Not part of the current service. Available to scope later if you need it.</p></div>
+        </article>
+        <article>
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+          <div><h3>Dashboards showing what the system did</h3><p>See every enquiry, reply, booking and handover, so you can trust what runs while you sleep.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="dashboard">
+    <div class="wrap">
+      <div class="head">
+        <div class="eyebrow">Dashboards</div>
+        <h2>See what the system did overnight.</h2>
+        <p>Every action is recorded. Check the week in a minute, and open any conversation if you want the detail.</p>
+      </div>
+      <div class="dash">
+        <div class="dash-top"><span><b>Sunbright Solar</b> · Weekly summary</span><span>Example data</span></div>
+        <div class="kpis">
+          <div><div class="n">148</div><div class="l">Enquiries answered</div></div>
+          <div><div class="n">9s</div><div class="l">Median first reply</div></div>
+          <div><div class="n">61</div><div class="l">Qualified leads</div></div>
+          <div><div class="n">23</div><div class="l">Follow-ups due</div></div>
+          <div><div class="n hu">12</div><div class="l">Handed to a person</div></div>
+        </div>
+        <div class="dash-body">
+          <div class="panel">
+            <h3>Enquiries by hour of day</h3>
+            <div class="bars" id="bars" role="img" aria-label="Bar chart of enquiries by hour. Many arrive in the evening and overnight, outside office hours."></div>
+            <div class="axis" id="axis"></div>
+            <div class="legend"><span>Office hours (08:00 to 18:00)</span><span class="o">Outside office hours</span></div>
+          </div>
+          <div class="panel">
+            <h3>Latest activity</h3>
+            <ul class="log">
+              <li><time>06:42</time><span>Follow-up sent to 7 quiet leads</span></li>
+              <li><time>05:10</time><span>Reminder sent to owner for 2 unanswered enquiries</span></li>
+              <li><time>02:31</time><span class="hu">Custom quote request handed to Ngozi with full chat</span></li>
+              <li><time>01:58</time><span>Enquiry answered after hours, survey requested for Tue</span></li>
+              <li><time>00:16</time><span>Priority HIGH, logged to sheet, owner notified</span></li>
+              <li><time>00:14</time><span>New website enquiry answered in 6s</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <p class="fine">Figures are an example of what the dashboard shows, not results from a real business.</p>
+    </div>
+  </section>
+
+  <section class="close" id="start">
+    <div class="wrap">
+      <div>
+        <h2>Put your data to work and stop losing leads after hours.</h2>
+        <p>Tell us what data you have and where your enquiries come from today. We'll show you a first dashboard idea and how the agent would answer your customers.</p>
+        <div style="margin-top:28px"><a class="btn" id="cta" href="#start">Talk to Analyst Data Lab</a></div>
+        <p id="ctaAlt" style="margin-top:14px;font-size:.95rem" hidden>Or email us at <strong id="ctaMail"></strong> &middot; <a href="#" id="ctaCopy">Copy address</a> &middot; <a href="#" id="ctaGmail" target="_blank" rel="noopener">Open in Gmail</a> &middot; <a href="#" id="ctaOutlook" target="_blank" rel="noopener">Open in Outlook</a></p>
+      </div>
+      <div class="list">
+        <div>Share one spreadsheet or export and see a first dashboard idea</div>
+        <div>Add an enquiry agent to your website, with approval, a log and failure alerts</div>
+        <div>Get a monthly report on what the data and the agent did</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Analyst Data Lab</span>
+    <span>Data analysis and AI automation</span>
+  </div>
+</footer>
+
+<script>
+/* Set one of these and the buttons will link to it. WhatsApp number: digits only, with country code. */
+var CONTACT = { whatsapp: "", email: "analystdatalab@outlook.com" };
+(function () {
+  var cta = document.getElementById("cta");
+  if (CONTACT.whatsapp) cta.href = "https://wa.me/" + CONTACT.whatsapp + "?text=" + encodeURIComponent("Hi, I'd like to talk about AI and automation for my business.");
+  else if (CONTACT.email) cta.href = "mailto:" + CONTACT.email;
+  if (CONTACT.email) {
+    var subj = encodeURIComponent("Enquiry from the Analyst Data Lab website");
+    document.getElementById("ctaMail").textContent = CONTACT.email;
+    document.getElementById("ctaGmail").href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + CONTACT.email + "&su=" + subj;
+    document.getElementById("ctaOutlook").href = "https://outlook.live.com/mail/0/deeplink/compose?to=" + CONTACT.email + "&subject=" + subj;
+    document.getElementById("ctaAlt").hidden = false;
+    document.getElementById("ctaCopy").addEventListener("click", function (e) {
+      e.preventDefault();
+      var el = this;
+      function done() { el.textContent = "Copied"; }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(CONTACT.email).then(done, function () { window.prompt("Copy this address:", CONTACT.email); });
+      else window.prompt("Copy this address:", CONTACT.email);
+    });
+  }
+
+  /* example enquiry volume per hour of day (index 0 to 23) */
+  var data = [9, 6, 4, 3, 3, 5, 8, 12, 14, 15, 13, 12, 14, 11, 10, 9, 8, 9, 12, 16, 19, 18, 15, 12];
+  var max = Math.max.apply(null, data);
+  var bars = document.getElementById("bars"), axis = document.getElementById("axis");
+  data.forEach(function (v, h) {
+    var b = document.createElement("i");
+    b.style.height = Math.round(v / max * 100) + "%";
+    if (h < 8 || h >= 18) b.className = "off";
+    b.title = (h < 10 ? "0" : "") + h + ":00, " + v + " enquiries";
+    bars.appendChild(b);
+    var s = document.createElement("span");
+    s.textContent = (h < 10 ? "0" : "") + h;
+    axis.appendChild(s);
+  });
+})();
+</script>
