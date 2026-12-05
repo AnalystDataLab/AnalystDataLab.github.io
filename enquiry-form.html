@@ -25,12 +25,16 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .err{color:var(--err)}
 .ok{text-align:center;padding:12px 0}
 .ok h2{margin:0 0 8px}
+.demo{background:#fff4e0;color:#5c3b00;border:1px solid #f0d49a;border-radius:12px;padding:12px 14px;font-size:.88rem;margin:0 0 14px}
+.demo a{color:inherit;font-weight:700}
+@media (prefers-color-scheme:dark){.demo{background:#2b2210;color:#f3d9a0;border-color:#5a4720}}
 .foot{text-align:center;color:var(--mut);font-size:.8rem;margin-top:14px}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <div class="wrap">
+ <div class="demo"><strong>Live demo.</strong> &ldquo;Sunbright Solar&rdquo; is a made-up sample business. Use your own email to see the AI reply a customer would get. Want this on your website? <a href="services.html">See Analyst Data Lab services</a></div>
  <div class="card">
   <form id="f" novalidate>
    <h1 id="title">Send us an enquiry</h1>
@@ -67,14 +71,15 @@ button:disabled{opacity:.6;cursor:not-allowed}
 /* ===== EDIT THESE PER CLIENT ===== */
 const CONFIG = {
   webhook: "https://adl-enquiry.analystdatalab.workers.dev", // secure Cloudflare Worker (holds the n8n key)
-  businessName: "Sunbright Solar",
+  businessName: "Sunbright Solar (sample business)",
+  contactEmail: "analystdatalab@outlook.com",
   cooldownSeconds: 60   // minimum gap between submissions from one browser
 };
 /* ================================== */
 
 const $ = id => document.getElementById(id);
 document.title = "Enquiry | " + CONFIG.businessName;
-$("title").textContent = "Send an enquiry to " + CONFIG.businessName;
+$("title").textContent = "Try the demo: send an enquiry";
 $("foot").textContent = "Powered by Analyst Data Lab";
 
 function lastSent(){ try{ return +localStorage.getItem("adl-form-last")||0 }catch(e){ return 0 } }
@@ -107,7 +112,7 @@ $("f").addEventListener("submit", async ev => {
     markSent();
     $("f").hidden = true; $("done").hidden = false;
   } catch (err) {
-    showErr("Sorry, we could not send your enquiry. Please try again in a moment.");
+    showErr("The live demo is not available right now. Please try again later, or email " + CONFIG.contactEmail + " and we will show you how it works.");
     btn.disabled = false; btn.textContent = "Send enquiry";
   }
 });
