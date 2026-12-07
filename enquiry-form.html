@@ -34,7 +34,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
 </head>
 <body>
 <div class="wrap">
- <div class="demo"><strong>Live demo.</strong> &ldquo;Sunbright Solar&rdquo; is a made-up sample business. Use your own email to see the AI reply a customer would get. Want this on your website? <a href="services.html">See Analyst Data Lab services</a></div>
+ <div class="demo"><strong>Live demo.</strong> This is the AI enquiry agent. Ask about Analyst Data Lab&rsquo;s services and see the reply a customer would get. Questions about price, refunds or anything unusual are passed to a person. Want this on your website? <a href="services.html">See the services</a></div>
  <div class="card">
   <form id="f" novalidate>
    <h1 id="title">Send us an enquiry</h1>
@@ -61,7 +61,9 @@ button:disabled{opacity:.6;cursor:not-allowed}
 
   <div id="done" class="ok" hidden>
    <h2>Thank you</h2>
-   <p>We have received your enquiry and will reply to your email.</p>
+   <p id="doneMsg">We have received your enquiry and will reply to your email.</p>
+   <div id="aiReply" hidden style="text-align:left;white-space:pre-wrap;margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:10px;font-size:.95rem"></div>
+   <p id="aiNote" hidden class="foot">Sample AI reply shown on screen. The Analyst Data Lab team has also been notified.</p>
   </div>
  </div>
  <div class="foot" id="foot"></div>
@@ -71,7 +73,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
 /* ===== EDIT THESE PER CLIENT ===== */
 const CONFIG = {
   webhook: "https://adl-enquiry.analystdatalab.workers.dev", // secure Cloudflare Worker (holds the n8n key)
-  businessName: "Sunbright Solar (sample business)",
+  businessName: "Analyst Data Lab",
   contactEmail: "analystdatalab@outlook.com",
   cooldownSeconds: 60   // minimum gap between submissions from one browser
 };
@@ -79,7 +81,7 @@ const CONFIG = {
 
 const $ = id => document.getElementById(id);
 document.title = "Enquiry | " + CONFIG.businessName;
-$("title").textContent = "Try the demo: send an enquiry";
+$("title").textContent = "Try the demo: ask us a question";
 $("foot").textContent = "Powered by Analyst Data Lab";
 
 function lastSent(){ try{ return +localStorage.getItem("adl-form-last")||0 }catch(e){ return 0 } }
@@ -110,6 +112,11 @@ $("f").addEventListener("submit", async ev => {
     });
     if (!r.ok) throw new Error("HTTP " + r.status);
     markSent();
+    let j = {}; try { j = await r.json() } catch (e) {}
+    if (j.reply) {
+      if (j.held) { $("doneMsg").textContent = j.reply; }
+      else { $("doneMsg").textContent = "Here is the reply a customer would receive:"; $("aiReply").textContent = j.reply; $("aiReply").hidden = false; $("aiNote").hidden = false; }
+    }
     $("f").hidden = true; $("done").hidden = false;
   } catch (err) {
     showErr("The live demo is not available right now. Please try again later, or email " + CONFIG.contactEmail + " and we will show you how it works.");
