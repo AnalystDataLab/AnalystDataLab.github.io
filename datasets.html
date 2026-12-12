@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free practice datasets | Analyst Data Lab</title>
+<meta name="description" content="Free, made-up business datasets for practising SQL, Excel and Power BI. Clean and messy, with starter questions.">
+<style>
+:root{--bg:#f6f8f7;--panel:#fff;--line:#d9e2de;--text:#14211c;--mute:#51635c;--accent:#0b6b4f;--dark:#0a3d2e;--warn:#b45309}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1612;--panel:#13201a;--line:#233a30;--text:#e7f1ec;--mute:#9db5aa;--accent:#4ade9b;--dark:#0a3d2e;--warn:#fbbf24}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+header{background:var(--dark);color:#fff}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+header a{color:#fff;text-decoration:none;font-weight:600}
+header nav a{margin-left:18px;font-weight:500;font-size:14px;color:#cfe8dd}
+.hero{padding:44px 0 24px}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.12;margin:0 0 10px}
+.lead{color:var(--mute);font-size:18px;max-width:62ch;margin:0}
+.btn{display:inline-block;padding:10px 16px;border-radius:9px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;font-size:15px;margin:6px 8px 0 0}
+@media (prefers-color-scheme:dark){.btn{color:#04201a}}
+.btn.o{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+section{padding:28px 0;border-top:1px solid var(--line)}
+h2{font-size:24px;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 18px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{margin:0 0 4px;font-size:18px}
+.card p{margin:0 0 10px;color:var(--mute);font-size:15px}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:1px 9px;color:var(--mute);margin:0 4px 8px 0}
+.files a{display:block;font-size:14.5px;padding:5px 0;border-bottom:1px dashed var(--line);text-decoration:none}
+.files a span{color:var(--mute);float:right;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--dark);color:#fff;font-weight:600}
+.scroll{overflow-x:auto}
+details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-top:10px}
+summary{cursor:pointer;font-weight:600}
+ol,ul{color:var(--mute)}li{margin:4px 0}
+.note{border-left:3px solid var(--warn);background:var(--panel);padding:10px 14px;border-radius:6px;color:var(--mute);font-size:14.5px}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="index.html">Analyst Data Lab</a><nav><a href="index.html">Home</a><a href="#datasets">Datasets</a><a href="#public">Public sources</a></nav></div></header>
+<main>
+<div class="wrap">
+<div class="hero">
+  <h1>Free practice datasets</h1>
+  <p class="lead">Made-up business data for practising SQL, Excel and Power BI. Download, open, clean and analyse. No sign-up.</p>
+  <a class="btn" href="datasets/Analyst-Data-Lab-Practice-Datasets.zip" download>Download everything (zip)</a>
+  <a class="btn o" href="#questions">Starter questions</a>
+</div>
+</div>
+
+<section id="datasets"><div class="wrap">
+  <h2>The datasets</h2>
+  <p class="sub">All values are made up. Amounts are in naira.</p>
+  <div class="grid">
+    <div class="card">
+      <span class="tag">SQL</span><span class="tag">Joins</span><span class="tag">Beginner</span>
+      <h3>Online shop database</h3>
+      <p>Four linked tables: customers, products, orders and order items. 9 customers, 8 products, 20 orders, 31 order lines. Good for joins, GROUP BY and window functions.</p>
+      <div class="files">
+        <a href="datasets/shop_customers.csv" download>shop_customers.csv <span>9 rows</span></a>
+        <a href="datasets/shop_products.csv" download>shop_products.csv <span>8 rows</span></a>
+        <a href="datasets/shop_orders.csv" download>shop_orders.csv <span>20 rows</span></a>
+        <a href="datasets/shop_order_items.csv" download>shop_order_items.csv <span>31 rows</span></a>
+        <a href="datasets/shop_database.sql" download>shop_database.sql <span>creates all four tables</span></a>
+      </div>
+    </div>
+    <div class="card">
+      <span class="tag">Cleaning</span><span class="tag">Excel</span><span class="tag">Power BI</span>
+      <h3>Messy sales 2026</h3>
+      <p>510 sales rows across 6 branches, with deliberate problems to find and fix. Practise cleaning before you analyse.</p>
+      <div class="files"><a href="datasets/messy_sales_2026.csv" download>messy_sales_2026.csv <span>510 rows</span></a></div>
+      <details><summary>What is wrong with it? (check your work)</summary>
+        <ul><li>10 rows repeated (same sale_id twice)</li><li>15 rows with a blank branch</li><li>24 rows where payment_method has the wrong case or extra spaces</li><li>5 rows with a negative quantity</li><li>6 dates written as dd/mm/yyyy instead of yyyy-mm-dd</li></ul>
+      </details>
+    </div>
+    <div class="card">
+      <span class="tag">SQL</span><span class="tag">Cleaning</span><span class="tag">Tiny</span>
+      <h3>Raw sign-ups</h3>
+      <p>Five rows with extra spaces, mixed case, a missing city, an empty date and one person twice. A small first cleaning exercise.</p>
+      <div class="files"><a href="datasets/raw_signups.csv" download>raw_signups.csv <span>5 rows</span></a></div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Columns in messy_sales_2026.csv</h2>
+  <div class="scroll"><table>
+  <tr><th>Column</th><th>Meaning</th></tr>
+  <tr><td>sale_id</td><td>Unique sale code (should appear once)</td></tr>
+  <tr><td>sale_date</td><td>Date of sale, January to June 2026</td></tr>
+  <tr><td>branch</td><td>Lagos Island, Lagos Mainland, Abuja, Ibadan, Port Harcourt or Kano</td></tr>
+  <tr><td>product, category</td><td>Eight products in four categories</td></tr>
+  <tr><td>quantity, unit_price</td><td>Units sold and price each. Revenue = quantity x unit_price</td></tr>
+  <tr><td>payment_method</td><td>Card, Transfer, Cash or POS</td></tr>
+  <tr><td>customer_type</td><td>Retail or Wholesale</td></tr></table></div>
+</div></section>
+
+<section id="questions"><div class="wrap">
+  <h2>Starter questions</h2>
+  <p class="sub">Write the question in plain English first, then the query or formula.</p>
+  <ol>
+    <li><b>Shop database:</b> Which category earned the most revenue from completed orders?</li>
+    <li><b>Shop database:</b> Which customers have never placed an order?</li>
+    <li><b>Shop database:</b> Which customers placed more than 2 completed orders?</li>
+    <li><b>Messy sales:</b> After removing duplicates and negative quantities, which branch has the highest revenue?</li>
+    <li><b>Messy sales:</b> What is the revenue by month, and which month is best?</li>
+    <li><b>Messy sales:</b> Do retail or wholesale customers buy more units per sale?</li>
+  </ol>
+</div></section>
+
+<section><div class="wrap">
+  <h2>How to open them</h2>
+  <ul>
+    <li><b>Excel:</b> Data, then From Text/CSV.</li>
+    <li><b>Power BI:</b> Get data, then Text/CSV, then Transform data to clean in Power Query.</li>
+    <li><b>SQL:</b> install DB Browser for SQLite (free). For the shop database, open a new database and run <i>shop_database.sql</i>. For CSV files, use File, Import, Table from CSV file.</li>
+  </ul>
+</div></section>
+
+<section id="public"><div class="wrap">
+  <h2>Looking for real public data?</h2>
+  <p class="sub">These sites host real datasets. We link to the source and do not copy the data. Check each dataset's licence before reusing it.</p>
+  <div class="grid">
+    <div class="card"><h3><a href="https://archive.ics.uci.edu/">UCI Machine Learning Repository</a></h3><p>Small, clean tables, good for beginners.</p></div>
+    <div class="card"><h3><a href="https://data.worldbank.org/">World Bank Open Data</a></h3><p>Country statistics such as population, GDP and inflation, including Nigeria.</p></div>
+    <div class="card"><h3><a href="https://www.kaggle.com/datasets">Kaggle Datasets</a></h3><p>Thousands of datasets with example notebooks. Licences vary.</p></div>
+    <div class="card"><h3><a href="https://datasetsearch.research.google.com/">Google Dataset Search</a></h3><p>A search engine for datasets across the web.</p></div>
+    <div class="card"><h3><a href="https://opendata.cityofnewyork.us/">NYC Open Data</a></h3><p>Large, real and messy city data, good for cleaning practice.</p></div>
+    <div class="card"><h3><a href="https://fred.stlouisfed.org/">FRED</a></h3><p>US economic time series for trend analysis.</p></div>
+  </div>
+  <div class="note" style="margin-top:18px"><b>Our own data.</b> Everything under "The datasets" is made up by Analyst Data Lab and free to use for learning. It does not describe any real person or business.</div>
+</div></section>
+</main>
+<footer><div class="wrap">Analyst Data Lab · Practical data analytics learning · <a href="mailto:analystdatalab@outlook.com">analystdatalab@outlook.com</a> · <a href="https://www.instagram.com/analystdatalab/">Instagram</a> · <a href="https://www.tiktok.com/@analystdatalab">TikTok</a></div></footer>
+</body></html>
