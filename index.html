@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,6 +9,7 @@
 <meta name="theme-color" content="#0b6b57">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Sans:wght@400;500;600;700&display=swap">
+
 <style>
 :root{
   --bg:#f4f6f3;--surface:#ffffff;--surface-2:#e9eeea;--ink:#11201b;--ink-2:#4a5b54;--line:#d3dcd6;
@@ -26,6 +28,7 @@ a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
 .wrap{width:100%;max-width:1120px;margin-inline:auto;padding-inline:max(16px,env(safe-area-inset-left,0px))}
 h1,h2,h3{font-family:var(--font-display);line-height:1.12;letter-spacing:-.01em}
+
 /* header */
 header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
@@ -38,6 +41,7 @@ nav a:hover{color:var(--accent)}
 .btn-primary{background:var(--accent);color:var(--accent-ink)}
 .btn-ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}
 .nav-cta{background:var(--accent);color:var(--accent-ink)!important;padding:9px 16px;border-radius:9px}
+
 /* hero */
 .hero{padding:76px 0 64px}
 .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
@@ -53,6 +57,7 @@ nav a:hover{color:var(--accent)}
 .ico{flex:0 0 42px;height:42px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem}
 .mini strong{display:block}
 .mini small{color:var(--ink-2)}
+
 /* sections */
 section{padding:72px 0}
 .alt{background:var(--surface-2)}
@@ -91,6 +96,7 @@ footer{background:#0b1729;color:#cbd5e1;padding:44px 0 22px}
 .foot .links{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start;font-size:.92rem}
 .foot .links a:hover{color:#fff}
 .legal{margin-top:28px;padding-top:18px;border-top:1px solid #243247;font-size:.82rem}
+
 @media (max-width:860px){
   .hero-grid,.grid2,.about{grid-template-columns:1fr}
   .grid3{grid-template-columns:1fr}
@@ -100,11 +106,15 @@ footer{background:#0b1729;color:#cbd5e1;padding:44px 0 22px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
   <div class="wrap bar">
-    <a href="#top" class="brand"><img src="logo.jpg" alt="Analyst Data Lab logo"><span>Analyst Data Lab</span></a>
+    <a href="#top" class="brand">
+      <img src="logo.jpg" alt="Analyst Data Lab logo">
+      <span>Analyst Data Lab</span>
+    </a>
     <nav>
       <a href="services.html">Services</a>
       <a href="datasets.html">Free datasets</a>
@@ -129,11 +139,21 @@ footer{background:#0b1729;color:#cbd5e1;padding:44px 0 22px}
         <a class="btn btn-ghost" href="enquiry-form.html">Try the live demo</a>
       </div>
     </div>
+
     <div class="card hero-card">
       <h3>What we do</h3>
-      <div class="mini"><div class="ico">BI</div><div><strong>Data analysis</strong><small>Power BI, Excel, SQL and Microsoft Fabric</small></div></div>
-      <div class="mini"><div class="ico">AI</div><div><strong>Enquiry automation</strong><small>AI-drafted replies with human approval</small></div></div>
-      <div class="mini"><div class="ico">LOG</div><div><strong>Logging and reminders</strong><small>Every enquiry recorded, with follow-up reminders and failure alerts</small></div></div>
+      <div class="mini">
+        <div class="ico">BI</div>
+        <div><strong>Data analysis</strong><small>Power BI, Excel, SQL and Microsoft Fabric</small></div>
+      </div>
+      <div class="mini">
+        <div class="ico">AI</div>
+        <div><strong>Enquiry automation</strong><small>AI-drafted replies with human approval</small></div>
+      </div>
+      <div class="mini">
+        <div class="ico">LOG</div>
+        <div><strong>Logging and reminders</strong><small>Every enquiry recorded, with follow-up reminders and failure alerts</small></div>
+      </div>
     </div>
   </div>
 </section>
@@ -144,6 +164,7 @@ footer{background:#0b1729;color:#cbd5e1;padding:44px 0 22px}
       <h2>Two services that work together</h2>
       <p>Start with the data you already have. Add automation when you are ready, so you can see which channels and times bring in customers.</p>
     </div>
+
     <div class="grid2">
       <div class="card">
         <span class="tag">Data analysis</span>
@@ -156,6 +177,7 @@ footer{background:#0b1729;color:#cbd5e1;padding:44px 0 22px}
           <li>SQL and Microsoft Fabric when your data is large</li>
         </ul>
       </div>
+
       <div class="card">
         <span class="tag">AI automation</span>
         <h3>AI enquiry agent for your website</h3>
@@ -169,6 +191,7 @@ footer{background:#0b1729;color:#cbd5e1;padding:44px 0 22px}
         <div class="later"><b>Planned add-ons:</b> WhatsApp, voice, CRM connection, booking. Not part of the current service.</div>
       </div>
     </div>
+
     <p class="note"><a class="link" href="services.html" style="margin:0">Read the full services page &rarr;</a></p>
   </div>
 </section>
@@ -179,6 +202,7 @@ footer{background:#0b1729;color:#cbd5e1;padding:44px 0 22px}
       <h2>See it working</h2>
       <p>These demos use a fictional business and sample data. Use your own email to see the reply.</p>
     </div>
+
     <div class="grid3">
       <div class="card">
         <span class="tag">Live demo</span>
@@ -186,12 +210,14 @@ footer{background:#0b1729;color:#cbd5e1;padding:44px 0 22px}
         <p>Fill in the form for a sample solar company. You will get an AI-drafted reply, or it is held for approval if it needs a person.</p>
         <a class="link" href="enquiry-form.html">Try the form &rarr;</a>
       </div>
+
       <div class="card">
         <span class="tag human">Prototype</span>
         <h3>Enquiry Desk</h3>
         <p>A sample inbox that shows how enquiries, drafts and approvals can look to a business owner. It uses sample data.</p>
         <a class="link" href="enquiry-desk.html">Open the demo &rarr;</a>
       </div>
+
       <div class="card">
         <span class="tag">Services</span>
         <h3>The full offer</h3>
@@ -199,17 +225,23 @@ footer{background:#0b1729;color:#cbd5e1;padding:44px 0 22px}
         <a class="link" href="services.html">View services &rarr;</a>
       </div>
     </div>
+
     <div class="grid2" style="margin-top:28px">
       <div class="card">
         <span class="tag">Video</span>
         <h3>AI enquiry automation in 30 seconds</h3>
-        <video controls preload="metadata" playsinline style="width:100%;height:440px;object-fit:contain;border-radius:12px;margin:12px 0;background:#0a3d2e"><source src="AI-Automation-Demo-with-Sound.mp4#t=0.5" type="video/mp4"></video>
+        <video controls preload="metadata" playsinline style="width:100%;height:440px;object-fit:contain;border-radius:12px;margin:12px 0;background:#0a3d2e">
+          <source src="AI-Automation-Demo-with-Sound.mp4#t=0.5" type="video/mp4">
+        </video>
         <p>Sample data.</p>
       </div>
+
       <div class="card">
         <span class="tag">Video</span>
         <h3>Data analysis in 30 seconds</h3>
-        <video controls preload="metadata" playsinline style="width:100%;height:440px;object-fit:contain;border-radius:12px;margin:12px 0;background:#0a3d2e"><source src="Data-Analysis-Demo-with-Sound.mp4#t=0.5" type="video/mp4"></video>
+        <video controls preload="metadata" playsinline style="width:100%;height:440px;object-fit:contain;border-radius:12px;margin:12px 0;background:#0a3d2e">
+          <source src="Data-Analysis-Demo-with-Sound.mp4#t=0.5" type="video/mp4">
+        </video>
         <p>Sample data.</p>
       </div>
     </div>
@@ -221,24 +253,35 @@ footer{background:#0b1729;color:#cbd5e1;padding:44px 0 22px}
     <div class="head">
       <h2>Free datasets to practise with</h2>
       <p>Download practical sample business data and use it to build your skills in Excel, SQL and Power BI. No sign-up required.</p>
+
+      <!-- Public datasets hub link -->
+      <p style="margin-top:12px;">
+        Want guidance on using real public data? Browse the
+        <a href="https://analystdatalab.github.io/hub/" style="color:var(--accent);font-weight:700;text-decoration:underline;">Public datasets hub</a>.
+        Each entry links to its original source, with a project brief and tools to use.
+      </p>
     </div>
+
     <div class="grid3">
       <div class="card">
         <span class="tag">SQL practice</span>
         <h3>Online shop database</h3>
         <p>Four linked tables for practising joins, aggregations and customer analysis.</p>
       </div>
+
       <div class="card">
         <span class="tag">Excel and Power BI</span>
         <h3>Messy sales data</h3>
         <p>Find duplicates, missing values and inconsistent formats before building your analysis.</p>
       </div>
+
       <div class="card">
         <span class="tag">Beginner exercise</span>
         <h3>Raw sign-ups</h3>
         <p>A small dataset for your first data-cleaning exercise.</p>
       </div>
     </div>
+
     <p class="note"><a class="btn btn-primary" href="datasets.html">Explore and download free datasets</a></p>
   </div>
 </section>
@@ -249,6 +292,7 @@ footer{background:#0b1729;color:#cbd5e1;padding:44px 0 22px}
       <h2>Free guides</h2>
       <p>Two short guides, nine pages each. No jargon.</p>
     </div>
+
     <div class="grid2">
       <div class="card">
         <span class="tag">Free guide</span>
@@ -256,6 +300,7 @@ footer{background:#0b1729;color:#cbd5e1;padding:44px 0 22px}
         <p>How AI automation works, five things to automate first, the rules for using AI safely with customers, and how to build your first workflow.</p>
         <a class="btn btn-primary" id="gAI" href="#" style="margin-top:18px">Get the free guide</a>
       </div>
+
       <div class="card">
         <span class="tag">Free guide</span>
         <h3>Data Analyst Starter Guide</h3>
@@ -263,8 +308,14 @@ footer{background:#0b1729;color:#cbd5e1;padding:44px 0 22px}
         <a class="btn btn-primary" id="gDA" href="#" style="margin-top:18px">Get the free guide</a>
       </div>
     </div>
+
     <div class="skills">
-      <span>Power BI</span><span>SQL</span><span>Excel</span><span>Python</span><span>Microsoft Fabric</span><span>n8n</span>
+      <span>Power BI</span>
+      <span>SQL</span>
+      <span>Excel</span>
+      <span>Python</span>
+      <span>Microsoft Fabric</span>
+      <span>n8n</span>
     </div>
   </div>
 </section>
@@ -274,8 +325,13 @@ footer{background:#0b1729;color:#cbd5e1;padding:44px 0 22px}
     <div>
       <h2>Who is behind Analyst Data Lab</h2>
       <p>Analyst Data Lab is run by a Microsoft-certified data analyst with hands-on experience across engineering, audit, HR and consulting. The work here is built around the kind of problems that appear in real workplaces.</p>
-      <div class="badges"><span>PL-300</span><span>DP-600</span><span>DP-700</span></div>
+      <div class="badges">
+        <span>PL-300</span>
+        <span>DP-600</span>
+        <span>DP-700</span>
+      </div>
     </div>
+
     <div class="card">
       <h3>What I work with</h3>
       <p>Power BI and DAX, SQL, Excel, Python and Pandas, Microsoft Fabric, n8n workflows, Google Gemini, Google Sheets, webhooks and APIs, data cleaning and business storytelling.</p>
@@ -289,12 +345,27 @@ footer{background:#0b1729;color:#cbd5e1;padding:44px 0 22px}
       <h2>Coming next</h2>
       <p>Join the waitlist and tell us what you want most. Early members get first access.</p>
     </div>
+
     <div class="grid3">
-      <div class="card"><h3>Guided project packs</h3><p>Full briefs with step-by-step milestones and a portfolio write-up template.</p></div>
-      <div class="card"><h3>Live cohort</h3><p>A small group with live sessions, project feedback, CV and portfolio review.</p></div>
-      <div class="card"><h3>Learn data analysis with AI</h3><p>Use AI to write SQL and DAX, then learn to verify it so you never trust it blindly.</p></div>
+      <div class="card">
+        <h3>Guided project packs</h3>
+        <p>Full briefs with step-by-step milestones and a portfolio write-up template.</p>
+      </div>
+
+      <div class="card">
+        <h3>Live cohort</h3>
+        <p>A small group with live sessions, project feedback, CV and portfolio review.</p>
+      </div>
+
+      <div class="card">
+        <h3>Learn data analysis with AI</h3>
+        <p>Use AI to write SQL and DAX, then learn to verify it so you never trust it blindly.</p>
+      </div>
     </div>
-    <p class="note"><a class="btn btn-ghost" href="mailto:analystdatalab@outlook.com?subject=Waitlist&body=Hi%2C%20please%20add%20me%20to%20the%20waitlist.%0A%0AName%3A%0AWhat%20I%20want%20to%20learn%20most%3A">Join the waitlist</a></p>
+
+    <p class="note">
+      <a class="btn btn-ghost" href="mailto:analystdatalab@outlook.com?subject=Waitlist&body=Hi%2C%20please%20add%20me%20to%20the%20waitlist.%0A%0AName%3A%0AWhat%20I%20want%20to%20learn%20most%3A">Join the waitlist</a>
+    </p>
   </div>
 </section>
 
@@ -315,6 +386,7 @@ footer{background:#0b1729;color:#cbd5e1;padding:44px 0 22px}
       <h3>Analyst Data Lab</h3>
       <p>Data analysis and AI enquiry automation for businesses.</p>
     </div>
+
     <div class="links">
       <a href="services.html">Services</a>
       <a href="enquiry-form.html">Live demo</a>
@@ -324,21 +396,36 @@ footer{background:#0b1729;color:#cbd5e1;padding:44px 0 22px}
       <a href="mailto:analystdatalab@outlook.com">Contact</a>
     </div>
   </div>
+
   <div class="wrap legal">&copy; 2026 Analyst Data Lab. All demos use sample data and a fictional business.</div>
 </footer>
 
 <script>
 /* Paste your Selar links here when the guides are uploaded. Until then the buttons open an email request. */
-var GUIDES = { ai: "https://selar.com/419n62u531", da: "https://selar.com/o6gv475558" };
+var GUIDES = {
+  ai: "https://selar.com/419n62u531",
+  da: "https://selar.com/o6gv475558"
+};
+
 (function () {
   function set(id, url, name) {
     var a = document.getElementById(id);
-    if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer"; }
-    else { a.href = "mailto:analystdatalab@outlook.com?subject=" + encodeURIComponent("Free guide: " + name) + "&body=" + encodeURIComponent("Hi, please send me the free guide: " + name + "."); }
+    if (url) {
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+    } else {
+      a.href = "mailto:analystdatalab@outlook.com?subject=" +
+        encodeURIComponent("Free guide: " + name) +
+        "&body=" +
+        encodeURIComponent("Hi, please send me the free guide: " + name + ".");
+    }
   }
+
   set("gAI", GUIDES.ai, "AI Automation for Small Business");
   set("gDA", GUIDES.da, "Data Analyst Starter Guide");
 })();
 </script>
+
 </body>
 </html>
