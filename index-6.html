@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analyst Data Lab – Dataset &amp; Portfolio Hub</title>
+<meta name="description" content="A demo catalogue that links to original public dataset sources, with project ideas and a guide to building a data analyst portfolio.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230c2233'/%3E%3Ctext x='32' y='41' font-family='Arial' font-size='24' font-weight='700' text-anchor='middle' fill='%23ffd23f'%3EADL%3C/text%3E%3C/svg%3E">
+<style>
+:root{--navy:#0c2233;--navy2:#123a52;--gold:#ffd23f;--ink:#14212b;--muted:#44566a;--bg:#f5f7f9;--card:#fff;--line:#d5dee6;--accent:#0b6b8a;--accent-d:#084e66;--good:#0f7b4f;--warn:#8a5a00;--bad:#b3261e;--radius:14px;--shadow:0 1px 2px rgba(12,34,51,.06),0 4px 14px rgba(12,34,51,.06)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;font-size:16px}
+a{color:var(--accent-d)}
+a:hover{color:var(--navy)}
+:focus-visible{outline:3px solid #ffb703;outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--gold);color:var(--navy);padding:10px 16px;border-radius:8px;z-index:100;font-weight:700}
+.skip:focus{left:8px}
+header.site{background:var(--navy);color:#fff;position:sticky;top:0;z-index:50}
+.bar{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none}
+.brand .mark,.mark{background:var(--gold);color:#0c2233 !important;opacity:1;font-weight:800;letter-spacing:1px;padding:6px 10px;border-radius:8px;font-size:15px}
+.brand b{display:block;font-size:15px;line-height:1.1}
+.brand span{display:block;font-size:11px;letter-spacing:2px;color:#b9cddb}
+nav.main{margin-left:auto}
+nav.main ul{list-style:none;margin:0;padding:0;display:flex;gap:4px;flex-wrap:wrap}
+nav.main a{display:block;color:#dbe7ef;text-decoration:none;padding:8px 12px;border-radius:8px;font-size:14.5px;font-weight:600}
+nav.main a:hover{background:rgba(255,255,255,.1);color:#fff}
+nav.main a[aria-current=page]{background:var(--gold);color:var(--navy)}
+.menu-btn{display:none;margin-left:auto;background:transparent;border:2px solid #b9cddb;color:#fff;border-radius:8px;padding:8px 12px;font-weight:700;font-size:14px;cursor:pointer}
+.note-strip{background:#fff7d6;color:#4d3b00;border-bottom:1px solid #ecd98a;font-size:13.5px}
+.note-strip div{max-width:1180px;margin:0 auto;padding:8px 20px}
+main{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
+main:focus{outline:none}
+h1,h2,h3{line-height:1.2;color:var(--navy);margin:0 0 .5em}
+h1{font-size:clamp(28px,4.2vw,44px);letter-spacing:-.5px}
+h2{font-size:clamp(22px,2.6vw,28px);margin-top:1.6em}
+h3{font-size:18px}
+h1:focus{outline:none}
+.crumb{font-size:13.5px;color:var(--muted);margin-bottom:14px}
+.crumb a{color:var(--muted)}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--accent-d);margin-bottom:6px}
+.lead{font-size:18px;color:var(--muted);max-width:760px}
+.hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:20px;padding:clamp(24px,5vw,52px);margin-bottom:26px}
+.hero h1{color:#fff}.hero .eyebrow{color:var(--gold)}.hero .lead{color:#cfe0eb}
+.hero form{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap;max-width:680px}
+.hero input[type=search]{flex:1 1 260px}
+input[type=search],input[type=text],select{font:inherit;padding:11px 14px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-height:46px;width:100%}
+.hero input[type=search]{border-color:transparent}
+.btn{display:inline-block;font:inherit;font-weight:700;border:2px solid var(--navy);background:var(--navy);color:#fff;padding:10px 18px;border-radius:10px;text-decoration:none;cursor:pointer;min-height:44px;text-align:center}
+.btn:hover{background:var(--accent-d);border-color:var(--accent-d);color:#fff}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.btn.gold:hover{background:#ffe082;border-color:#ffe082;color:var(--navy)}
+.btn.ghost{background:#fff;color:var(--navy)}
+.btn.ghost:hover{background:#eaf2f7;color:var(--navy)}
+.btn.small{padding:6px 12px;min-height:36px;font-size:14px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:0 0 8px}
+.metric{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.metric b{display:block;font-size:34px;color:var(--navy);line-height:1}
+.metric span{color:var(--muted);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:12px 0;list-style:none}
+.chip{display:inline-block;padding:7px 14px;border-radius:999px;background:#fff;border:2px solid var(--line);color:var(--navy);text-decoration:none;font-weight:600;font-size:14px}
+.chip:hover{border-color:var(--accent);background:#eaf5f9}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;padding:0;list-style:none;margin:14px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;height:100%}
+.card h3{margin:0}
+.card h3 a{text-decoration:none;color:var(--navy)}
+.card h3 a:hover{text-decoration:underline}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.card .meta{font-size:13.5px;color:var(--muted)}
+.card .actions{margin-top:auto;padding-top:8px;display:flex;gap:8px;flex-wrap:wrap}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:#e6eef3;color:var(--navy)}
+.tag.Beginner{background:#dff3e8;color:#0b5a3a}.tag.Intermediate{background:#fff0cf;color:#6b4700}.tag.Advanced{background:#fbe0de;color:#8c1a13}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);margin:14px 0}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;align-items:end}
+label,.lbl{font-size:13px;font-weight:700;color:var(--navy);display:block;margin-bottom:4px}
+.status{color:var(--muted);font-size:14px;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+caption{text-align:left;font-weight:700;color:var(--navy);padding:0 0 8px}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:#eef3f7;color:var(--navy);font-size:13px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.tablewrap table{min-width:560px}
+.callout{border-left:5px solid var(--accent);background:#eaf5f9;padding:12px 16px;border-radius:8px;margin:14px 0}
+.callout.warn{border-color:#d99a00;background:#fff6df}
+.callout.bad{border-color:var(--bad);background:#fdeceb}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+ul.clean{margin:.3em 0;padding-left:1.2em}
+pre{background:#0f2231;color:#e8f1f7;padding:14px 16px;border-radius:10px;overflow:auto;font-size:13.5px;line-height:1.5;margin:8px 0}
+code{font-family:ui-monospace,Consolas,Menlo,monospace}
+p code,li code{background:#e8eef3;padding:1px 6px;border-radius:5px;font-size:.92em}
+.tabs{display:flex;gap:8px;margin:16px 0;flex-wrap:wrap}
+.tabs a,.tabs button{font:inherit;font-weight:700;padding:10px 18px;border-radius:10px;border:2px solid var(--line);background:#fff;color:var(--navy);text-decoration:none;cursor:pointer;min-height:44px}
+.tabs [aria-current=page],.tabs [aria-pressed=true],.tabs [aria-selected=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.progress{height:14px;background:#e1e9ef;border-radius:999px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--good);transition:width .3s}
+.checklist{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;list-style:none;padding:0;margin:14px 0 0}
+.checklist label{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:15px;color:var(--ink);padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;margin:0}
+.checklist input{width:20px;height:20px;margin-top:2px;flex:none}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;list-style:none;padding:0;margin:16px 0}
+.stages a{display:block;text-decoration:none;color:var(--navy);background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px;height:100%}
+.stages a[aria-current=step]{border-color:var(--navy);background:#eaf2f7}
+.stages b{display:block;font-size:13px;color:var(--accent-d)}
+.stages .done{color:var(--good);font-weight:800}
+.score-big{font-size:46px;font-weight:800;color:var(--navy);line-height:1}
+.score-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.score-card{border:2px solid var(--line);border-radius:12px;padding:14px;background:#fff}
+fieldset.crit{border:1px solid var(--line);border-radius:12px;margin:12px 0;padding:12px 16px;background:#fff}
+fieldset.crit legend{font-weight:700;color:var(--navy);padding:0 6px}
+fieldset.crit p{margin:0 0 8px;color:var(--muted);font-size:14.5px}
+.radios{display:flex;gap:8px;flex-wrap:wrap}
+.radios label{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px;margin:0;cursor:pointer;background:#fff;color:var(--ink)}
+.radios input{width:16px;height:16px}
+.radios label:has(input:checked){border-color:var(--navy);background:#eaf2f7}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:800}
+.pill.high{background:#fbe0de;color:#8c1a13}.pill.med{background:#fff0cf;color:#6b4700}.pill.low{background:#dff3e8;color:#0b5a3a}
+.filelist{list-style:none;padding:0;margin:8px 0}
+.filelist li{display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.filelist img{width:56px;height:40px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+footer.site{background:var(--navy);color:#b9cddb;font-size:13.5px}
+footer.site div{max-width:1180px;margin:0 auto;padding:20px}
+footer.site a{color:#fff}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 20px;border-radius:10px;z-index:80;box-shadow:var(--shadow);max-width:90vw}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;margin:0}
+.kv dt{font-weight:700;color:var(--navy)}.kv dd{margin:0}
+@media (max-width:820px){
+ .menu-btn{display:block}
+ nav.main{display:none;position:absolute;left:0;right:0;top:100%;background:var(--navy);padding:8px 20px 16px;margin:0}
+ nav.main.open{display:block}
+ nav.main ul{flex-direction:column}
+ .bar{position:relative}
+ .kv{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#app">Skip to main content</a>
+<header class="site">
+ <div class="bar">
+  <a class="brand" href="#/" aria-label="Analyst Data Lab, home"><span class="mark" aria-hidden="true">ADL</span><span><b>Analyst Data Lab</b><span>DATASET &amp; PORTFOLIO HUB</span></span></a>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">Menu</button>
+  <nav class="main" id="mainNav" aria-label="Main">
+   <ul>
+    <li><a href="#/" data-nav="home">Overview</a></li>
+    <li><a href="#/datasets" data-nav="datasets">Explore datasets</a></li>
+    <li><a href="#/projects" data-nav="projects">Project ideas</a></li>
+    <li><a href="#/portfolio" data-nav="portfolio">Build your portfolio</a></li>
+    <li><a href="#/sources" data-nav="sources">Source directory</a></li>
+    <li><a href="#/about" data-nav="about">About the lab</a></li>
+   </ul>
+  </nav>
+ </div>
+ <div class="note-strip"><div><strong>A note on the catalogue:</strong> demo content, with links to original sources. Nothing here is a live feed.</div></div>
+</header>
+<main id="app" tabindex="-1"><noscript><p>This site needs JavaScript to show the catalogue.</p></noscript></main>
+<footer class="site"><div>
+ <p><strong>Demo catalogue.</strong> Analyst Data Lab does not host, copy or redistribute any dataset. Each entry links to the original source. Usage terms can change, so always check them on the source page before you publish your work. Analyst Data Lab is independent and is not affiliated with the sources listed.</p>
+ <p>More from the lab: <a href="https://linktr.ee/AnalystDataLab" rel="noopener">linktr.ee/AnalystDataLab</a></p>
+</div></footer>
+<div id="live" class="sr" aria-live="polite"></div>
+
+<script id="data" type="application/json">{"categories":["Business","Retail","Finance","Economics","Healthcare","Education","Government","Technology","Sports","Environment","Transport"],"datasets":[{"id":"online-retail-ii","title":"Online Retail II","summary":"Two years of transactions from a UK-based online retailer.","description":"A real transaction dataset covering a non-store online retailer that sells gifts. Use it to explore purchasing patterns, customer value, seasonality and product performance.","repository":"UCI Machine Learning Repository","url":"https://archive.ics.uci.edu/dataset/502/online+retail+ii","category":"Retail","industry":"Retail & commerce","difficulty":"Intermediate","coverage":"United Kingdom","formats":["XLSX","ZIP"],"licence":"CC BY 4.0 (as stated by the source)","licenceUrl":"https://creativecommons.org/licenses/by/4.0/","attribution":"Cite Daqing Chen (2012), Online Retail II, UCI Machine Learning Repository, DOI: 10.24432/C5CG6D.","zipUrl":"https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip","zipNote":"Contains: online_retail_II.xlsx","files":[{"name":"online_retail_II.xlsx","desc":"File inside the original ZIP archive","format":"XLSX","type":"Original"}],"skills":["Data cleaning","Cohort analysis","Revenue analysis"],"tools":["Excel","SQL","Power BI","Python","Tableau"],"tags":["Business","Retail","Economics","Transactions","Time series"],"project":{"question":"Which customer and product patterns can support healthier retail revenue?","objectives":["Prepare transaction data for repeatable analysis.","Compare purchasing behaviour across time and product groups.","Turn findings into practical retention and merchandising ideas."],"analysisQuestions":["How do order volume and revenue vary over time?","Which customers return, and how does their order value change?","Which products appear most often in high-value baskets?"],"tools":["Excel","SQL","Power BI","Python","Tableau"],"deliverables":["Clean analysis table","Customer and product analysis","Executive dashboard"],"kpis":["Revenue trend","Average order value","Repeat-customer rate"],"visualisations":["Monthly trend line","Product ranking bars","Customer cohort heatmap"]}},{"id":"bike-sharing","title":"Bike Sharing","summary":"Hourly and daily bike rentals alongside weather and seasonal data.","description":"Rental counts for the Capital Bikeshare system with calendar and weather context. The source describes records from 2011–2012, making this a compact forecasting and demand-analysis exercise.","repository":"UCI Machine Learning Repository","url":"https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset","category":"Transport","industry":"Mobility & transport","difficulty":"Beginner","coverage":"Washington, D.C. area","formats":["CSV"],"licence":"CC BY 4.0","licenceUrl":"https://creativecommons.org/licenses/by/4.0/","attribution":"Attribute Hadi Fanaee-T and cite UCI dataset DOI 10.24432/C5W894.","zipUrl":"https://archive.ics.uci.edu/ml/machine-learning-databases/00275/Bike-Sharing-Dataset.zip","zipNote":"Contains: Readme.txt, day.csv, hour.csv","files":[{"name":"day.csv","desc":"Daily bike rental counts with calendar and weather fields","format":"CSV","type":"Original"},{"name":"hour.csv","desc":"Hourly bike rental counts with calendar and weather fields","format":"CSV","type":"Original"}],"skills":["Time-series analysis","Seasonality","Feature comparison"],"tools":["Excel","SQL","Power BI","Python","Tableau"],"tags":["Transport","Environment","Time series","Demand"],"project":{"question":"When does bike-share demand peak, and how does it relate to conditions?","objectives":["Compare usage by hour, weekday and season.","Explore the relationship between weather and rental demand.","Recommend operational planning opportunities."],"analysisQuestions":["How do weekday and weekend demand patterns differ?","Which seasons and hours have the highest rental counts?","How does demand vary across weather conditions?"],"tools":["Excel","SQL","Power BI","Python","Tableau"],"deliverables":["Demand profile","Weather comparison","Operations dashboard"],"kpis":["Total rentals","Peak-hour share","Weekday-to-weekend demand ratio"],"visualisations":["Hourly heatmap","Seasonal line chart","Weather comparison bars"]}},{"id":"wine-quality","title":"Wine Quality","summary":"Red and white wine samples with physicochemical measures and quality scores.","description":"Two original datasets of vinho verde samples from northern Portugal: separate red and white CSV files. The source also offers a combined data.csv with a color field; that prepared file is not presented as either original CSV.","repository":"UCI Machine Learning Repository","url":"https://archive.ics.uci.edu/dataset/186/wine+quality","category":"Business","industry":"Food & beverage","difficulty":"Intermediate","coverage":"Northern Portugal","formats":["CSV"],"licence":"CC BY 4.0 (as stated by the source)","licenceUrl":"https://creativecommons.org/licenses/by/4.0/","attribution":"Cite Cortez et al. (2009), Wine Quality, UCI Machine Learning Repository, DOI: 10.24432/C56S3T.","zipUrl":"https://archive.ics.uci.edu/static/public/186/wine+quality.zip","zipNote":null,"files":[{"name":"winequality-red.csv","desc":"Original red wine dataset","format":"CSV","type":"Original"},{"name":"winequality-white.csv","desc":"Original white wine dataset","format":"CSV","type":"Original"}],"skills":["Exploratory analysis","Correlation","Classification"],"tools":["Excel","Python","Power BI","Tableau"],"tags":["Quality","Classification","Food & beverage"],"project":{"question":"Which measured characteristics are associated with higher wine quality scores?","objectives":["Compare the red and white wine datasets.","Explore how measured characteristics relate to quality scores.","Communicate patterns without implying causation."],"analysisQuestions":["How are quality scores distributed?","Which features show the clearest association with quality?","Do patterns look different between red and white samples?"],"tools":["Excel","Python","Power BI","Tableau"],"deliverables":["Exploratory analysis notebook","Quality-factor summary","Presentation dashboard"],"kpis":["Mean quality score","Share of samples by score band","Feature-score correlation"],"visualisations":["Score distribution","Red/white comparison","Correlation heatmap"]}},{"id":"student-performance","title":"Student Performance","summary":"Student, school and course attributes paired with period grades.","description":"Student performance data for mathematics and Portuguese language courses. The source describes records from two Portuguese schools and includes demographic, social and academic attributes.","repository":"UCI Machine Learning Repository","url":"https://archive.ics.uci.edu/dataset/320/student+performance","category":"Education","industry":"Education","difficulty":"Beginner","coverage":"Two schools in Portugal","formats":["CSV"],"licence":null,"licenceUrl":null,"attribution":null,"zipUrl":"https://archive.ics.uci.edu/static/public/320/student+performance.zip","zipNote":"Contains: student-mat.csv, student-por.csv, student.txt","files":[{"name":"student-mat.csv","desc":"Original mathematics-course records","format":"CSV","type":"Original"},{"name":"student-por.csv","desc":"Original Portuguese-language-course records","format":"CSV","type":"Original"}],"skills":["Data storytelling","Group comparisons","Responsible analysis"],"tools":["Excel","SQL","Power BI","Tableau","Python"],"tags":["Education","Government","Student outcomes"],"project":{"question":"Which student and school factors are associated with course grades?","objectives":["Compare grade patterns across the two course datasets.","Explore associations with attendance and study habits.","Present findings with appropriate care around student data."],"analysisQuestions":["How do first, second and final grades relate?","How do absences compare across grade bands?","Which observed factors show an association with final grades?"],"tools":["Excel","SQL","Power BI","Tableau","Python"],"deliverables":["Grade analysis","Caveated findings brief","School-performance dashboard"],"kpis":["Average final grade","Pass-rate definition","Absence rate by grade band"],"visualisations":["Grade progression","Absence distribution","Segment comparison bars"]},"caution":"This records data about students. Present findings with care and avoid singling out individuals or schools."},{"id":"bank-marketing","title":"Bank Marketing","summary":"Customer attributes and contact outcomes from a bank marketing campaign.","description":"A marketing dataset describing bank clients, contact details and campaign history. It is suitable for campaign measurement and segmentation practice; confirm usage terms on the source page before reuse.","repository":"UCI Machine Learning Repository","url":"https://archive.ics.uci.edu/dataset/222/bank+marketing","category":"Finance","industry":"Banking & finance","difficulty":"Intermediate","coverage":"Portugal (source study)","formats":["CSV","TXT"],"licence":null,"licenceUrl":null,"attribution":null,"zipUrl":null,"zipNote":null,"files":[{"name":"bank-full.csv","desc":"Original full dataset (45,211 rows, per the source documentation)","format":"CSV","type":"Original"},{"name":"bank.csv","desc":"Original random 10% sample of the examples (4,521 rows, per the source documentation)","format":"CSV","type":"Original"},{"name":"bank-names.txt","desc":"Original variable documentation","format":"TXT","type":"Original"}],"skills":["Campaign analysis","Segmentation","Conversion measurement"],"tools":["Excel","SQL","Power BI","Python","Tableau"],"tags":["Finance","Business","Economics","Marketing"],"project":{"question":"Which campaign segments show different term-deposit subscription outcomes?","objectives":["Define a clear campaign outcome measure.","Compare outcomes across client and contact segments.","Translate descriptive patterns into testable follow-up ideas."],"analysisQuestions":["How does the subscription outcome vary by contact channel?","Which customer segments have different observed outcomes?","How does contact frequency relate to outcomes?"],"tools":["Excel","SQL","Power BI","Python","Tableau"],"deliverables":["Campaign scorecard","Segment comparison","Recommendations brief"],"kpis":["Subscription rate","Contacts per client","Outcome by channel"],"visualisations":["Conversion bars","Channel comparison","Segment matrix"]}},{"id":"iris","title":"Iris","summary":"Measurements of iris flowers across three species.","description":"A small classic dataset with four real-valued flower measurements and a species class. The repository lists .data files and documentation; geographic coverage is not specified.","repository":"UCI Machine Learning Repository","url":"https://archive.ics.uci.edu/dataset/53/iris","category":"Technology","industry":"Biology & research","difficulty":"Beginner","coverage":null,"formats":["DATA","TXT"],"licence":null,"licenceUrl":null,"attribution":null,"zipUrl":"https://archive.ics.uci.edu/static/public/53/iris.zip","zipNote":"Contains: iris.data, bezdekIris.data, iris.names, Index","files":[{"name":"iris.data","desc":"Original Iris measurements","format":"DATA","type":"Original"},{"name":"bezdekIris.data","desc":"Original Bezdek variant of the Iris measurements","format":"DATA","type":"Original"},{"name":"iris.names","desc":"Original dataset documentation","format":"TXT","type":"Original"}],"skills":["Exploratory analysis","Classification","Data visualisation"],"tools":["Excel","Python","Tableau","Power BI"],"tags":["Classification","Biology","Beginner"],"project":{"question":"How do the measured flower dimensions differ among iris species?","objectives":["Summarise the distributions of the four measurements.","Compare species profiles using simple visual analysis.","Build a clearly explained introductory classification project."],"analysisQuestions":["Which measurements show the clearest species separation?","How do sepal and petal measurements compare?","Where do species profiles overlap?"],"tools":["Excel","Python","Tableau","Power BI"],"deliverables":["Exploratory notebook","Species comparison chart","Short methods note"],"kpis":["Mean measurement by species","Measurement range","Class distribution"],"visualisations":["Pair plot","Box plots","Scatter plot by species"]}},{"id":"adult-income","title":"Adult","summary":"Census-derived attributes for exploring income categories.","description":"A UCI dataset with demographic and employment attributes and an income-category target. This is a useful fairness-aware analysis exercise: discuss the limits and potential harms of conclusions about people.","repository":"UCI Machine Learning Repository","url":"https://archive.ics.uci.edu/dataset/2/adult","category":"Economics","industry":"Economics & public policy","difficulty":"Advanced","coverage":"United States","formats":["DATA","TXT"],"licence":null,"licenceUrl":null,"attribution":null,"zipUrl":"https://archive.ics.uci.edu/static/public/2/adult.zip","zipNote":"Contains: adult.data, adult.test, adult.names, Index","files":[{"name":"adult.data","desc":"Original training records","format":"DATA","type":"Original"},{"name":"adult.test","desc":"Original test records","format":"DATA","type":"Original"},{"name":"adult.names","desc":"Original variable and source documentation","format":"TXT","type":"Original"}],"skills":["Data quality","Group comparison","Responsible analytics"],"tools":["SQL","Python","Power BI","Tableau"],"tags":["Economics","Government","Finance","Fairness"],"project":{"question":"How do income-category distributions vary across the attributes in this dataset?","objectives":["Inspect missing and inconsistent values before analysis.","Compare distributions across selected demographic and work attributes.","Document limitations and avoid presenting correlations as causes."],"analysisQuestions":["How does the target distribution vary across work and education categories?","Which fields have missing or unusual values?","How might collection context and group imbalance affect interpretation?"],"tools":["SQL","Python","Power BI","Tableau"],"deliverables":["Data-quality report","Group comparison dashboard","Ethics and limitations note"],"kpis":["Share in each target category","Missing-value rate","Group sample counts"],"visualisations":["Distribution bars","Small-multiple comparisons","Missingness summary"]},"caution":"Do not draw conclusions about groups of people from simple comparisons. Describe limits and possible harms."},{"id":"heart-disease","title":"Heart Disease","summary":"Clinical attributes from four heart-disease databases.","description":"The UCI page describes data from Cleveland, Hungary, Switzerland and VA Long Beach, with a commonly used subset of clinical attributes. Use only for educational analysis and retain appropriate health-data caveats.","repository":"UCI Machine Learning Repository","url":"https://archive.ics.uci.edu/dataset/45/heart+disease","category":"Healthcare","industry":"Health & medicine","difficulty":"Advanced","coverage":"Cleveland, Hungary, Switzerland and VA Long Beach","formats":["DATA"],"licence":null,"licenceUrl":null,"attribution":null,"zipUrl":"https://archive.ics.uci.edu/static/public/45/heart+disease.zip","zipNote":"Contains: new.data, hungarian.data, cleveland.data, long-beach-va.data, switzerland.data","files":[{"name":"cleveland.data","desc":"Original Cleveland database records","format":"DATA","type":"Original"},{"name":"hungarian.data","desc":"Original Hungarian database records","format":"DATA","type":"Original"},{"name":"switzerland.data","desc":"Original Swiss database records","format":"DATA","type":"Original"},{"name":"long-beach-va.data","desc":"Original VA Long Beach database records","format":"DATA","type":"Original"},{"name":"new.data","desc":"Processed Cleveland database variant; not the unprocessed source files","format":"DATA","type":"Prepared variant"}],"skills":["Data validation","Classification","Responsible health analytics"],"tools":["Python","SQL","Power BI","Tableau"],"tags":["Healthcare","Technology","Classification"],"project":{"question":"How do selected clinical attributes differ across the recorded outcome groups?","objectives":["Review missingness and the differences among source databases.","Describe patterns in a selected, well-documented subset of fields.","State clearly that this exploratory work is not medical advice."],"analysisQuestions":["How are outcome values distributed across the records?","Which measurements vary across outcome groups?","How could source differences or missing values affect interpretation?"],"tools":["Python","SQL","Power BI","Tableau"],"deliverables":["Data-quality summary","Exploratory analysis","Limitations-first report"],"kpis":["Records with complete selected fields","Outcome-group distribution","Missing-value rate"],"visualisations":["Outcome distribution","Measurement box plots","Missingness matrix"]},"caution":"For practice only, not medical advice. Health data needs careful wording and clear limitations."},{"id":"air-quality","title":"Air Quality","summary":"Hourly air-quality sensor responses from an Italian city.","description":"Hourly multisensor readings collected between 2004 and 2005, paired with reference analyser concentrations. Check the source page for the usage terms that apply before reusing it.","repository":"UCI Machine Learning Repository","url":"https://archive.ics.uci.edu/dataset/360/air+quality","category":"Environment","industry":"Environment & public health","difficulty":"Intermediate","coverage":"An Italian city","formats":["CSV","XLSX"],"licence":null,"licenceUrl":null,"attribution":null,"zipUrl":"https://archive.ics.uci.edu/static/public/360/air+quality.zip","zipNote":"Contains: AirQualityUCI.csv, AirQualityUCI.xlsx","files":[{"name":"AirQualityUCI.csv","desc":"Original CSV sensor and reference-analyser records","format":"CSV","type":"Original"},{"name":"AirQualityUCI.xlsx","desc":"Original Excel sensor and reference-analyser records","format":"XLSX","type":"Original"}],"skills":["Time-series analysis","Sensor data quality","Environmental reporting"],"tools":["Excel","Python","SQL","Power BI"],"tags":["Environment","Healthcare","Technology","Time series"],"project":{"question":"How do hourly sensor readings and reference pollutant measures change over time?","objectives":["Handle the source-described missing-value marker correctly.","Explore hourly and seasonal patterns in the available readings.","Present environmental trends with clear scope and measurement caveats."],"analysisQuestions":["How do readings vary by hour and month?","How often are values missing or marked with the source sentinel?","How do sensor responses compare with reference concentrations?"],"tools":["Excel","Python","SQL","Power BI"],"deliverables":["Cleaning notes","Time-series analysis","Environmental trend dashboard"],"kpis":["Valid-reading share","Hourly average by pollutant","Month-over-month change"],"visualisations":["Time-series lines","Hourly profile","Sensor/reference comparison"]}}],"sources":[{"name":"Kaggle","url":"https://www.kaggle.com/datasets","note":"Community dataset listings and notebooks.","category":"General dataset repositories"},{"name":"UCI Machine Learning Repository","url":"https://archive.ics.uci.edu/datasets","note":"Research datasets with documentation and metadata.","category":"Research and machine-learning datasets"},{"name":"World Bank Open Data","url":"https://data.worldbank.org/","note":"Country and regional development indicators.","category":"International development and economic data"},{"name":"Data.gov","url":"https://data.gov/","note":"U.S. federal open-data catalog.","category":"Government and public-sector data"},{"name":"NYC Open Data","url":"https://opendata.cityofnewyork.us/","note":"Open datasets published by New York City agencies.","category":"Government and public-sector data"},{"name":"Google Dataset Search","url":"https://datasetsearch.research.google.com/","note":"Search engine for dataset descriptions across the web.","category":"General dataset repositories"},{"name":"OpenML","url":"https://www.openml.org/","note":"Datasets and experiments for machine learning.","category":"Research and machine-learning datasets"},{"name":"NASA Earthdata","url":"https://www.earthdata.nasa.gov/","note":"NASA Earth science data and resources.","category":"Specialist scientific and health data"},{"name":"FRED","url":"https://fred.stlouisfed.org/","note":"Economic data and time series from the Federal Reserve Bank of St. Louis.","category":"International development and economic data"},{"name":"Hugging Face Datasets","url":"https://huggingface.co/datasets","note":"Community datasets for machine learning and research.","category":"Research and machine-learning datasets"},{"name":"Awesome Public Datasets (GitHub list)","url":"https://github.com/awesomedata/awesome-public-datasets","note":"Community-maintained directory of public dataset links.","category":"General dataset repositories"},{"name":"AWS Open Data Registry","url":"https://registry.opendata.aws/","note":"Public datasets available through AWS.","category":"General dataset repositories"},{"name":"WHO Global Health Observatory","url":"https://www.who.int/data/gho","note":"World Health Organization health data and indicators.","category":"Specialist scientific and health data"},{"name":"DataHub","url":"https://datahub.io/","note":"Catalog of datasets and data resources.","category":"General dataset repositories"},{"name":"Nigeria National Bureau of Statistics Microdata Catalogue","url":"https://microdata.nigerianstat.gov.ng/catalog/","note":"Microdata catalogue from Nigeria’s National Bureau of Statistics.","category":"Government and public-sector data"},{"name":"UNdata","url":"https://data.un.org/","note":"United Nations statistical databases and indicators.","category":"International development and economic data"},{"name":"African Development Bank Data Portal","url":"https://dataportal.opendataforafrica.org/","note":"African development statistics and indicators.","category":"International development and economic data"},{"name":"OECD Data Explorer","url":"https://data-explorer.oecd.org/","note":"Statistics and indicators published by the OECD.","category":"International development and economic data"},{"name":"European Data Portal","url":"https://data.europa.eu/","note":"Discovery portal for European public-sector data.","category":"Government and public-sector data"}]}</script>
+<script>
+(function(){
+'use strict';
+var DATA=JSON.parse(document.getElementById('data').textContent);
+var DS=DATA.datasets,SRC=DATA.sources,CATS=DATA.categories;
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var mem={};
+function sget(k,def){try{var v=localStorage.getItem(k);if(v!==null)return JSON.parse(v)}catch(e){}return mem[k]!==undefined?mem[k]:def}
+function sset(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function uniq(a){return a.filter(function(x,i){return x&&a.indexOf(x)===i})}
+function byId(id){return DS.filter(function(d){return d.id===id})[0]}
+var NOTSPEC='Not specified by the source';
+function toast(msg){var t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=msg;document.body.appendChild(t);setTimeout(function(){t.remove()},3200)}
+function ext(u,label,cls){return '<a class="'+(cls||'')+'" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+label+'<span class="sr"> (opens in a new tab)</span></a>'}
+
+/* ---------- dataset card ---------- */
+function card(d){
+ return '<li><article class="card"><div class="tags"><span class="tag">'+esc(d.category)+'</span><span class="tag '+esc(d.difficulty)+'">'+esc(d.difficulty)+'</span></div>'
+ +'<h3><a href="#/dataset/'+esc(d.id)+'">'+esc(d.title)+'</a></h3><p>'+esc(d.summary)+'</p>'
+ +'<div class="meta">'+esc(d.industry)+' &middot; '+esc((d.formats||[]).join(', ')||'Formats unavailable')+'<br>Source: '+esc(d.repository)+'</div>'
+ +'<div class="actions"><a class="btn small" href="#/dataset/'+esc(d.id)+'">View details</a>'+ext(d.url,'Original source','btn small ghost')+'</div></article></li>';
+}
+
+/* ---------- views ---------- */
+function vOverview(){
+ var feat=DS.slice(0,3),rec=DS.slice(-3).reverse();
+ return '<section class="hero"><div class="eyebrow">Demo catalogue</div><h1>Find data.<br>Find your next story.</h1>'
+ +'<p class="lead">Browse a small, curated list of public datasets, open the original source, then turn your analysis into a portfolio project.</p>'
+ +'<form id="heroSearch" role="search"><label class="sr" for="hq">Search the dataset catalogue</label><input id="hq" type="search" placeholder="Search by topic, tool or skill, for example bike or retail"><button class="btn gold" type="submit">Search catalogue</button></form>'
+ +'<p style="font-size:13.5px;color:#cfe0eb;margin:12px 0 0">Demo catalogue only. Links to external sources open in a new tab.</p></section>'
+ +'<div class="metrics"><div class="metric"><b>'+DS.length+'</b><span>Curated demo datasets</span></div><div class="metric"><b>'+CATS.length+'</b><span>Focus areas to browse</span></div><div class="metric"><b>'+SRC.length+'</b><span>Sources in the directory</span></div></div>'
+ +'<h2>Start with a question</h2><p class="lead" style="font-size:16px">Pick a focus area to narrow the catalogue.</p><ul class="chips">'
+ +CATS.map(function(c){return '<li><a class="chip" href="#/datasets?category='+encodeURIComponent(c)+'">'+esc(c)+'</a></li>'}).join('')+'</ul>'
+ +'<h2>A few good places to begin</h2><p class="status">Each entry links to its original source. Terms can change, so confirm them before publishing your work.</p><ul class="grid">'+feat.map(card).join('')+'</ul>'
+ +'<p><a class="btn" href="#/datasets">Browse all '+DS.length+' datasets</a></p>'
+ +'<h2>Recently added to this demo catalogue</h2><p class="status">Taken from the catalogue order. This is not a live feed from the sources.</p><ul class="grid">'+rec.map(card).join('')+'</ul>';
+}
+
+var F={q:'',category:'',industry:'',difficulty:'',coverage:'',format:'',tool:''};
+function opts(vals,sel){return '<option value="">All</option>'+vals.map(function(v){return '<option'+(v===sel?' selected':'')+'>'+esc(v)+'</option>'}).join('')}
+function covOf(d){return d.coverage||NOTSPEC}
+function matchD(d){
+ var hay=[d.title,d.summary,d.description,d.repository,d.category,d.industry,(d.tags||[]).join(' '),(d.skills||[]).join(' '),(d.tools||[]).join(' ')].join(' ').toLowerCase();
+ var q=F.q.toLowerCase().split(/\s+/).filter(Boolean);
+ for(var i=0;i<q.length;i++){if(hay.indexOf(q[i])<0)return false}
+ if(F.category&&d.category!==F.category)return false;
+ if(F.industry&&d.industry!==F.industry)return false;
+ if(F.difficulty&&d.difficulty!==F.difficulty)return false;
+ if(F.coverage&&covOf(d)!==F.coverage)return false;
+ if(F.format&&(d.formats||[]).indexOf(F.format)<0)return false;
+ if(F.tool&&(d.tools||[]).indexOf(F.tool)<0)return false;
+ return true;
+}
+function resultsHtml(){
+ var r=DS.filter(matchD);
+ return {n:r.length,html:r.length?'<ul class="grid">'+r.map(card).join('')+'</ul>':'<div class="callout warn">No datasets match these filters. Try removing a filter or using a shorter search.</div>'};
+}
+function vDatasets(qs){
+ F={q:qs.q||'',category:qs.category||'',industry:qs.industry||'',difficulty:qs.difficulty||'',coverage:qs.coverage||'',format:qs.format||'',tool:qs.tool||''};
+ var res=resultsHtml();
+ return '<div class="crumb"><a href="#/">Analyst Data Lab</a> / Explore datasets</div><div class="eyebrow">Demo catalogue</div><h1>Explore datasets</h1>'
+ +'<p class="lead">Search and filter the catalogue. Every card links to the original source.</p>'
+ +'<form class="panel" id="fform" role="search" aria-label="Search and filter datasets"><div style="margin-bottom:12px"><label for="fq">Search datasets</label><input id="fq" type="search" value="'+esc(F.q)+'" placeholder="Try bike, retail, SQL or time series"></div><div class="filters">'
+ +'<div><label for="fcategory">Category</label><select id="fcategory" data-f="category">'+opts(CATS,F.category)+'</select></div>'
+ +'<div><label for="findustry">Industry</label><select id="findustry" data-f="industry">'+opts(uniq(DS.map(function(d){return d.industry})).sort(),F.industry)+'</select></div>'
+ +'<div><label for="fdifficulty">Difficulty</label><select id="fdifficulty" data-f="difficulty">'+opts(['Beginner','Intermediate','Advanced'],F.difficulty)+'</select></div>'
+ +'<div><label for="fcoverage">Geographic coverage</label><select id="fcoverage" data-f="coverage">'+opts(uniq(DS.map(covOf)).sort(),F.coverage)+'</select></div>'
+ +'<div><label for="fformat">File format</label><select id="fformat" data-f="format">'+opts(uniq([].concat.apply([],DS.map(function(d){return d.formats||[]}))).sort(),F.format)+'</select></div>'
+ +'<div><label for="ftool">Tool</label><select id="ftool" data-f="tool">'+opts(uniq([].concat.apply([],DS.map(function(d){return d.tools||[]}))).sort(),F.tool)+'</select></div>'
+ +'<div><button type="button" class="btn ghost" id="fclear">Clear filters</button></div></div></form>'
+ +'<p class="status" id="fcount">Showing '+res.n+' of '+DS.length+' datasets</p><div id="fresults">'+res.html+'</div>';
+}
+
+function vDetail(id){
+ var d=byId(id);
+ if(!d)return vNotFound();
+ var p=d.project;
+ var rows=d.files.map(function(f){return '<tr><td><code>'+esc(f.name)+'</code></td><td>'+esc(f.desc)+'</td><td>'+esc(f.format)+'</td><td>'+esc(f.type)+'</td></tr>'}).join('');
+ return '<div class="crumb"><a href="#/">Analyst Data Lab</a> / <a href="#/datasets">Explore datasets</a> / '+esc(d.title)+'</div>'
+ +'<div class="tags"><span class="tag">'+esc(d.category)+'</span><span class="tag '+esc(d.difficulty)+'">'+esc(d.difficulty)+'</span></div>'
+ +'<h1 style="margin-top:10px">'+esc(d.title)+'</h1><p class="lead">'+esc(d.summary)+'</p>'
+ +'<p>'+ext(d.url,'Open the original source page on '+esc(d.repository),'btn gold')+'</p>'
+ +(d.caution?'<div class="callout warn"><strong>Handle with care.</strong> '+esc(d.caution)+'</div>':'')
+ +'<section class="panel" aria-labelledby="about-h"><h2 id="about-h" style="margin-top:0">About this dataset</h2><p>'+esc(d.description)+'</p>'
+ +'<dl class="kv"><dt>Source</dt><dd>'+esc(d.repository)+'</dd><dt>Industry</dt><dd>'+esc(d.industry)+'</dd><dt>Geographic coverage</dt><dd>'+esc(covOf(d))+'</dd>'
+ +'<dt>Formats</dt><dd>'+esc((d.formats||[]).join(', ')||'Unavailable')+'</dd>'
+ +'<dt>Licence and usage</dt><dd>'+(d.licence?esc(d.licence)+(d.licenceUrl?' &middot; '+ext(d.licenceUrl,'licence text'):''):'Unavailable here. Check the licence and usage terms on the source page.')+'</dd>'
+ +(d.attribution?'<dt>Attribution</dt><dd>'+esc(d.attribution)+'</dd>':'')+'</dl></section>'
+ +'<section aria-labelledby="files-h"><h2 id="files-h">Original files</h2><p class="status">These are the files the source lists. Analyst Data Lab does not host them. Get them from the source page.</p>'
+ +'<div class="tablewrap" tabindex="0" role="region" aria-label="Files table, scrollable"><table><caption class="sr">Files listed by the source for '+esc(d.title)+'</caption><thead><tr><th scope="col">Filename</th><th scope="col">Description</th><th scope="col">Format</th><th scope="col">Type</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
+ +(d.zipNote?'<p class="status">The source also offers a ZIP archive. '+esc(d.zipNote)+'.</p>':'')
+ +(d.zipUrl?'<p class="status">Direct ZIP link: '+ext(d.zipUrl,'Download from the source')+'. We have not checked this link. If it does not open, use the source page above.</p>':'<p class="status">No direct download link is listed here. Use the source page above.</p>')
+ +'</section>'
+ +'<section aria-labelledby="skills-h"><h2 id="skills-h">Skills and tools</h2><div class="two"><div class="panel"><h3>Skills you can practise</h3><ul class="clean">'+d.skills.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ul></div><div class="panel"><h3>Suggested tools</h3><ul class="clean">'+d.tools.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ul></div></div></section>'
+ +'<section aria-labelledby="brief-h" id="brief"><h2 id="brief-h">Project brief</h2><div class="panel"><p><strong>Business question:</strong> '+esc(p.question)+'</p>'
+ +'<div class="two"><div><h3>Objectives</h3><ul class="clean">'+p.objectives.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ul><h3>Analysis questions</h3><ul class="clean">'+p.analysisQuestions.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ul></div>'
+ +'<div><h3>Deliverables</h3><ul class="clean">'+p.deliverables.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ul><h3>KPIs to define</h3><ul class="clean">'+p.kpis.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ul><h3>Visual ideas</h3><ul class="clean">'+p.visualisations.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ul></div></div></div>'
+ +'<p class="status">This is a suggested exercise, not a published finding. Cite the source and check its terms before you share your work.</p></section>'
+ +'<p><a class="btn ghost" href="#/datasets">Back to all datasets</a> <a class="btn" href="#/portfolio">Build your portfolio</a></p>';
+}
+
+function vProjects(){
+ return '<div class="crumb"><a href="#/">Analyst Data Lab</a> / Project ideas</div><div class="eyebrow">Make a portfolio piece</div><h1>Project ideas</h1>'
+ +'<p class="lead">Practical briefs paired with catalogue datasets. These are suggested exercises, not published findings or guaranteed outcomes.</p><ul class="grid">'
+ +DS.map(function(d){return '<li><article class="card"><div class="tags"><span class="tag">'+esc(d.category)+'</span><span class="tag '+esc(d.difficulty)+'">'+esc(d.difficulty)+'</span></div><h3>'+esc(d.title)+'</h3>'
+ +'<p><strong>Business question:</strong> '+esc(d.project.question)+'</p><div class="meta"><strong>Start by</strong></div><ul class="clean" style="margin:0;font-size:14.5px;color:var(--muted)">'+d.project.objectives.slice(0,2).map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ul>'
+ +'<div class="tags">'+d.project.tools.map(function(t){return '<span class="tag">'+esc(t)+'</span>'}).join('')+'</div>'
+ +'<div class="actions"><a class="btn small" href="#/dataset/'+esc(d.id)+'">Open full project brief<span class="sr"> for '+esc(d.title)+'</span></a></div></article></li>'}).join('')+'</ul>';
+}
+
+function vSources(){
+ var cats=uniq(SRC.map(function(s){return s.category}));
+ return '<div class="crumb"><a href="#/">Analyst Data Lab</a> / Source directory</div><div class="eyebrow">Go to the source</div><h1>Dataset source directory</h1>'
+ +'<p class="lead">A curated directory of external repositories and discovery services. Analyst Data Lab does not own, host or connect to these sources and does not download their data.</p>'
+ +'<form class="panel" role="search" aria-label="Search the source directory" onsubmit="return false"><div class="filters"><div><label for="sq">Search the directory</label><input id="sq" type="search" placeholder="Try health, economics or Nigeria"></div>'
+ +'<div><label for="scat">Source category</label><select id="scat"><option value="">All categories</option>'+cats.map(function(c){return '<option>'+esc(c)+'</option>'}).join('')+'</select></div></div></form>'
+ +'<p class="status" id="scount"></p><ol class="grid" id="slist" style="list-style:none;padding:0"></ol>';
+}
+function sourceList(){
+ var q=($('#sq')||{value:''}).value.toLowerCase().trim(),c=($('#scat')||{value:''}).value;
+ var r=SRC.filter(function(s){return (!c||s.category===c)&&(!q||(s.name+' '+s.note+' '+s.category).toLowerCase().indexOf(q)>=0)});
+ $('#scount').textContent='Showing '+r.length+' of '+SRC.length+' external sources';
+ $('#slist').innerHTML=r.length?r.map(function(s){var n=SRC.indexOf(s)+1;return '<li><article class="card"><div class="tags"><span class="tag">'+esc(s.category)+'</span></div><h3>'+(n<10?'0':'')+n+'. '+esc(s.name)+'</h3><p>'+esc(s.note)+'</p><div class="actions">'+ext(s.url,'Visit website','btn small')+'</div></article></li>'}).join(''):'<li class="callout warn">No sources match. Try another word or category.</li>';
+}
+
+function vAbout(){
+ return '<div class="crumb"><a href="#/">Analyst Data Lab</a> / About the lab</div><div class="eyebrow">About</div><h1>About the lab</h1>'
+ +'<p class="lead">Analyst Data Lab helps beginners and working analysts practise on real public data and turn that practice into portfolio projects.</p>'
+ +'<div class="two"><div class="panel"><h3>What this hub does</h3><ul class="clean"><li>Lists a small catalogue of public datasets and links to each original source.</li><li>Suggests practical project briefs you can adapt.</li><li>Guides you from a dataset to a published portfolio.</li><li>Lets you review your own dashboard, GitHub project and website against clear criteria.</li></ul></div>'
+ +'<div class="panel"><h3>What it does not do</h3><ul class="clean"><li>It does not host, copy or redistribute datasets.</li><li>It is not a live feed and has no connection to the sources.</li><li>It does not open your links, inspect your files or certify job readiness.</li><li>It has no accounts. Your checklist and review history stay in your own browser.</li></ul></div></div>'
+ +'<div class="callout warn"><strong>Before you reuse any data:</strong> licences and terms can change. Read the source page, keep the attribution it asks for, and link to the source instead of re-uploading data when its terms do not allow redistribution.</div>'
+ +'<div class="panel"><h3>Privacy</h3><p>This site has no sign-in, no database and sends nothing to a server. Your project checklist, stage progress and review scores are saved in this browser only, and you can clear them at any time. Files you pick in the reviewer are not read or uploaded.</p></div>'
+ +'<p><a class="btn" href="#/datasets">Explore datasets</a> <a class="btn ghost" href="#/portfolio">Build your portfolio</a> '+ext('https://linktr.ee/AnalystDataLab','More from Analyst Data Lab','btn ghost')+'</p>';
+}
+function vNotFound(){return '<h1>Page not found</h1><p>That page does not exist. <a href="#/">Go to the overview</a>.</p>'}
+
+/* ---------- portfolio pathway ---------- */
+var CHECK=['Dataset selected','Data cleaned','Analysis completed','Dashboard created','Findings documented','GitHub repository published','README completed','Portfolio website updated'];
+var STAGES=[
+ {t:'Find a dataset',s:'Choose a real dataset and read its context.',h:function(){return '<p>Start with one question, then choose data that can answer it. A small, well-documented dataset you understand beats a large one you do not.</p><ol><li><strong>Write your question.</strong> For example: when is demand highest, and what is linked to it?</li><li><strong>Browse the <a href="#/datasets">catalogue</a></strong> or the <a href="#/sources">source directory</a>. Filter by difficulty and tools you already know.</li><li><strong>Open the original source page.</strong> Read the description, column definitions, dates covered, units and how the data was collected.</li><li><strong>Check the licence and usage terms.</strong> Note the attribution the source asks for. If terms are not stated, treat that as unknown and ask or choose another dataset.</li><li><strong>Keep an untouched copy</strong> of the original file on your computer. Do all cleaning on a copy.</li><li><strong>Note the limits:</strong> who or what is missing, and what the data cannot answer.</li></ol><div class="callout"><strong>Expected output:</strong> a question, the chosen dataset with its source link, and a short note on licence, attribution and limitations.</div>'}},
+ {t:'Prepare & analyse',s:'Clean the data and investigate a question.',h:function(){return '<p>Aim to answer one question with evidence. A business problem is the decision someone needs to make. Analysis helps explain the situation. It does not automatically prove what caused it.</p><ol><li><strong>Frame the problem.</strong> Write the question in plain language and say who needs the answer.</li><li><strong>Inspect the data.</strong> Read column names, date coverage and units. Check a few rows.</li><li><strong>Check quality.</strong> Count missing values and duplicate rows. Look for impossible values and mixed date formats.</li><li><strong>Clean and transform.</strong> Record every change. Fix data types, standardise labels and create useful fields such as month.</li><li><strong>Explore patterns.</strong> Summarise counts, compare groups, check trends over time.</li><li><strong>Explain limitations.</strong> Separate what you observed from what you assume. Do not claim causation from a simple comparison.</li></ol><h3>Small examples to adapt</h3><p class="status">Replace the table, column and field names with those in your dataset.</p><div class="two"><div><strong>Excel</strong><pre><code>'+esc('=COUNTBLANK(A2:A100)\n\'Count distinct non-blank values (not duplicates):\n=SUMPRODUCT((A2:A100<>"")/COUNTIF(A2:A100,A2:A100&""))\n\nUse filters and PivotTables to compare\ncounts by month or category.')+'</code></pre></div><div><strong>SQL</strong><pre><code>'+esc('SELECT month, COUNT(*) AS trips,\n       AVG(rides) AS avg_rides\nFROM clean_trips\nGROUP BY month\nORDER BY month;\n\n-- Find duplicate keys:\nSELECT key_col, COUNT(*)\nFROM clean_trips\nGROUP BY key_col\nHAVING COUNT(*) > 1;')+'</code></pre></div><div><strong>Python (pandas)</strong><pre><code>'+esc('import pandas as pd\n\ndf.shape\ndf.isna().sum()\ndf.duplicated().sum()\n\nclean = df.drop_duplicates()\nmonthly = (clean.groupby("month")["rides"]\n                .mean()\n                .sort_index())\nprint(monthly)')+'</code></pre></div></div><div class="callout"><strong>Expected output:</strong> a short data-quality note, a documented cleaning step, and two or three evidence-backed patterns tied to your question.</div>'}},
+ {t:'Build a dashboard',s:'Turn useful measures into a clear story.',h:function(){return '<p>Power BI and Excel can both turn a clean table into a useful report. Start from a decision and add only the measures and visuals that help answer it.</p><ol><li><strong>Define the objective</strong> in one sentence: what should a viewer understand or decide?</li><li><strong>Turn it into questions</strong> such as what changed, when, and for whom.</li><li><strong>Choose KPIs</strong> that answer those questions. Define each calculation, unit, time period and filter.</li><li><strong>Create the measures.</strong> Use explicit Excel formulas or Power BI measures. Compare totals with a source summary.</li><li><strong>Choose visuals:</strong> bars for category comparisons, lines for trends, tables for exact values. Label units and axes.</li><li><strong>Design the layout:</strong> main takeaway first, related visuals grouped, filters used consistently, enough contrast.</li><li><strong>Explain findings:</strong> state what you found, show the evidence, give a realistic next step and note limitations.</li></ol><h3>Dashboard quality checklist</h3><ul class="clean"><li>Objective and audience are stated.</li><li>KPI formulas, units and time periods are defined.</li><li>Displayed values reconcile with the source data.</li><li>Charts match the questions they answer.</li><li>Titles, labels and filters are understandable.</li><li>Layout has a clear reading order and sufficient contrast.</li><li>Interactions work and do not hide important context.</li><li>Findings, limitations and next steps are explained.</li></ul><p>When you are ready, test yourself with the <a href="#/portfolio/reviewer">Portfolio quality reviewer</a>.</p><div class="callout"><strong>Expected output:</strong> a dashboard that answers a stated question, a KPI definition sheet and a short summary of findings.</div>'}},
+ {t:'Publish on GitHub',s:'Share your files, methods and attribution.',h:function(){return '<p>A GitHub repository lets others see how you worked. You create and publish it yourself with your own account.</p><ol><li><strong>Create a free GitHub account</strong> if you do not have one, then choose <em>New repository</em>.</li><li><strong>Name it clearly</strong>, for example <code>bike-sharing-demand-analysis</code>, and tick <em>Add a README</em>.</li><li><strong>Add your work</strong> using the structure below. Upload scripts, queries, notebooks, screenshots and your findings.</li><li><strong>Be careful with data.</strong> Only upload a data file if the source licence allows redistribution. Otherwise link to the source page and explain how to download it.</li><li><strong>Never commit secrets</strong> such as passwords, API keys or personal data.</li><li><strong>Commit in small steps</strong> with clear messages such as "Add data cleaning steps".</li></ol><h3>Example folder structure</h3><pre><code>'+esc('project-name/\n├── README.md\n├── data/\n│   └── README.md        (how to get the data from the source)\n├── notebooks/ or sql/   (your analysis)\n├── dashboard/           (screenshots or exported PDF)\n├── docs/\n│   └── findings.md\n└── LICENSE')+'</code></pre><h3>README template</h3><pre><code>'+esc('# Project title\n\n## Question\nWhat decision or question does this answer?\n\n## Data\nSource name and link, licence or usage terms,\nattribution text, date accessed, and limits.\n\n## Method\nHow you cleaned and analysed the data,\nwith the tools you used.\n\n## Key findings\n2-3 findings with evidence (add a screenshot).\n\n## Limitations\nWhat the data cannot tell us.\n\n## How to reproduce\nSteps or commands to repeat the analysis.\n\n## Author\nYour name and link to your portfolio.')+'</code></pre><div class="callout"><strong>Expected output:</strong> a public repository with a complete README, clear structure, attribution and no secrets.</div>'}},
+ {t:'Build a website',s:'Create a simple home for your projects.',h:function(){return '<p>A portfolio website is a simple page that explains who you are and links to your best projects. Free options such as GitHub Pages are enough to start. Free plans and limits can change, so check the current terms.</p><ol><li><strong>Plan the pages:</strong> a short About, a Projects section, and links to GitHub and LinkedIn.</li><li><strong>Show each project</strong> with the question, tools, one image, the main finding and links to the repository and dashboard.</li><li><strong>Create the site on GitHub Pages:</strong> make a repository named <code>your-username.github.io</code>, add an <code>index.html</code>, then open <em>Settings &rarr; Pages</em> and publish from your main branch. Your site appears at <code>https://your-username.github.io</code> after a short wait.</li><li><strong>Other free starting points:</strong> Google Sites or Netlify can also work if you prefer a visual editor.</li><li><strong>Check before you share:</strong> links open, images load, text is readable on a phone, and every claim is backed by something a visitor can see.</li></ol><div class="callout"><strong>Expected output:</strong> a live site with a clear purpose, two or three projects with outcomes, and working profile links.</div>'}}
+];
+
+function vPortfolio(sub){
+ var tab=sub==='reviewer'?'reviewer':'path';
+ var head='<div class="crumb"><a href="#/">Analyst Data Lab</a> / Build your portfolio</div><div class="eyebrow">From first question to public showcase</div><h1>Build your portfolio</h1>'
+ +'<nav class="tabs" aria-label="Portfolio sections"><a href="#/portfolio"'+(tab==='path'?' aria-current="page"':'')+'>Learning pathway</a><a href="#/portfolio/reviewer"'+(tab==='reviewer'?' aria-current="page"':'')+'>Portfolio quality reviewer</a></nav>';
+ return head+(tab==='path'?pathHtml():reviewerHtml());
+}
+function checkState(){var s=sget('adl.checklist.v1',{});return CHECK.map(function(_,i){return !!s[i]})}
+function stageState(){return sget('adl.stages.v1',{})}
+var curStage=1;
+function pathHtml(){
+ var st=checkState(),n=st.filter(Boolean).length,ss=stageState();
+ var cl='<section class="panel" aria-labelledby="cl-h"><h2 id="cl-h" style="margin-top:0">Your project checklist</h2><p class="lead" style="font-size:15px">Track the work as you go. This checklist is saved in this browser only and is not sent anywhere.</p>'
+ +'<p id="clText"><strong>'+n+' of '+CHECK.length+' complete</strong></p><div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="'+CHECK.length+'" aria-valuenow="'+n+'" aria-label="Project checklist progress" id="clBar"><i style="width:'+Math.round(n/CHECK.length*100)+'%"></i></div>'
+ +'<ul class="checklist">'+CHECK.map(function(c,i){return '<li><label><input type="checkbox" data-ck="'+i+'"'+(st[i]?' checked':'')+'> '+esc(c)+'</label></li>'}).join('')+'</ul>'
+ +'<p><button class="btn ghost small" id="clReset" type="button" style="margin-top:12px">Reset checklist</button></p></section>';
+ var nav='<ol class="stages" aria-label="Five stages">'+STAGES.map(function(s,i){var k=i+1;return '<li><a href="#" data-stage="'+k+'"'+(k===curStage?' aria-current="step"':'')+'><b>Stage '+k+' of 5'+(ss[k]?' <span class="done">&#10003; Done</span>':'')+'</b>'+esc(s.t)+'<br><small>'+esc(s.s)+'</small></a></li>'}).join('')+'</ol>';
+ var S=STAGES[curStage-1];
+ var body='<section class="panel" id="stageBody" aria-labelledby="stage-h"><div class="eyebrow">Stage '+curStage+' of 5</div><h2 id="stage-h" style="margin-top:0">'+esc(S.t)+'</h2><p class="lead" style="font-size:16px">'+esc(S.s)+'</p>'+S.h()
+ +'<hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><p><label style="display:inline-flex;gap:10px;align-items:center;cursor:pointer;margin:0"><input type="checkbox" id="stageDone" style="width:20px;height:20px"'+(ss[curStage]?' checked':'')+'> Mark this stage as complete</label></p><p class="status">This is separate from the project checklist above.</p>'
+ +'<p><button class="btn ghost" data-step="-1" type="button"'+(curStage===1?' disabled':'')+'>Previous</button> <button class="btn" data-step="1" type="button"'+(curStage===5?' disabled':'')+'>Next stage</button></p></section>';
+ return cl+nav+body;
+}
+
+/* ---------- reviewer ---------- */
+var REV={
+ dashboard:{label:'Dashboard',weight:40,crit:[
+  ['Business objective and relevance','A viewer can tell what decision or question this dashboard supports.','State the objective and audience in one sentence at the top of the report.'],
+  ['Data accuracy and consistency','You checked totals, filters, date ranges and source values against the underlying data.','Reconcile key totals with a source summary and note any differences.'],
+  ['KPI selection and calculations','Measures are relevant, defined and calculated consistently.','Write a KPI sheet that defines each measure, unit and time period.'],
+  ['Visualisation choices','Charts fit the question and make comparisons easy.','Match chart types to questions: bars to compare, lines for trends, tables for exact values.'],
+  ['Layout and readability','The reading order is clear and text, labels and contrast are legible.','Put the main takeaway first, group related visuals and raise text contrast.'],
+  ['Interactivity and usability','Filters, navigation and interactions behave as expected.','Test every filter and slicer, and make sure none hides important context.'],
+  ['Insights and recommendations','Findings answer the objective and lead to practical next steps.','Add two or three findings with evidence and one realistic next step.'],
+  ['Data storytelling','The dashboard guides the audience from context to evidence to conclusion.','Arrange visuals so a viewer reads context, then evidence, then the conclusion.']]},
+ github:{label:'GitHub project',weight:30,crit:[
+  ['README clarity','A newcomer can understand the problem, data, method and result from the README.','Add a README with the question, data source, method, key findings and how to reproduce.'],
+  ['Repository organisation','Folders and file names are logical, consistent and easy to navigate.','Group files into clear folders and use consistent, descriptive names.'],
+  ['Data source and attribution','The original source, usage terms and attribution are documented, and redistribution rules are respected.','Link the source, record the licence or terms, and do not upload data that cannot be redistributed.'],
+  ['Reproducibility','Steps, scripts, notebooks or queries let someone repeat the analysis, and dependencies are listed.','List the steps and tools needed to repeat the analysis from the original data.'],
+  ['Analysis documentation','Cleaning steps, assumptions, limitations and findings are explained.','Document each cleaning step, your assumptions and what the data cannot answer.'],
+  ['Code and query quality','Scripts, SQL or formulas are readable, commented where needed and free of dead code.','Tidy names, add short comments for non-obvious steps and delete unused code.'],
+  ['Safety and privacy','No passwords, API keys, personal or sensitive data are committed.','Remove any secrets or personal data from the files and the history, and rotate exposed keys.'],
+  ['Presentation and maintenance','Screenshots or links show results, and the history shows steady, understandable progress.','Add a screenshot of the result and use clear commit messages.']]},
+ website:{label:'Portfolio website',weight:30,crit:[
+  ['Purpose and introduction','A visitor can tell who you are and what you do within a few seconds.','Add a short introduction that states your focus and the kind of work you want.'],
+  ['Project showcase','Each project shows the question, tools, a visual, the main finding and links.','Give each project a short case study with a result and links to the repository and dashboard.'],
+  ['Navigation and readability','Pages are easy to move around and the text is clear.','Simplify the menu, use clear headings and keep paragraphs short.'],
+  ['Mobile responsiveness','The site works on a phone without sideways scrolling or tiny text.','Test on a phone and fix any content that overflows or is too small.'],
+  ['Accessibility basics','Contrast is sufficient, images have text alternatives and the site works with a keyboard.','Add alt text, check colour contrast and make sure every link and button can be reached with the keyboard.'],
+  ['Profile and contact links','Links to GitHub, LinkedIn or email are present and open the right place.','Add working links to your profiles and test each one.'],
+  ['Loading and reliability','Pages and images load quickly and nothing is broken.','Compress large images and fix any broken links.'],
+  ['Honesty and currency','Claims match what a visitor can see and the content is up to date.','Remove claims you cannot show and update outdated projects.']]}
+};
+var RK=['dashboard','github','website'];
+var RLAB={strong:['Strong',100],partial:['Partial',50],missing:['Missing',0],na:['Not assessed / claim only',null]};
+var rvTab='dashboard',rvFiles={dashboard:[],github:[],website:[]},rvLast=null,rvDraft={};
+function hist(){return sget('adl.reviews.v1',[])}
+function latest(k){var h=hist().filter(function(x){return x.c===k});return h.length?h[h.length-1]:null}
+function fmtDate(t){try{return new Date(t).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'})}catch(e){return ''}}
+function overall(){
+ var l=RK.map(latest);if(l.some(function(x){return !x}))return null;
+ var t=0;RK.forEach(function(k,i){t+=l[i].s*REV[k].weight/100});return Math.round(t);
+}
+function reviewerHtml(){
+ var ov=overall();
+ var cards=RK.map(function(k){var l=latest(k);return '<div class="score-card"><strong>'+esc(REV[k].label)+'</strong> <span class="status">('+REV[k].weight+'%)</span><div class="score-big" style="font-size:30px;margin-top:6px">'+(l?l.s+' / 100':'Not assessed')+'</div><div class="status">'+(l?('Saved '+esc(fmtDate(l.t))+' &middot; '+l.n+' of '+REV[k].crit.length+' criteria rated'):'No saved assessment yet')+'</div></div>'}).join('');
+ return '<section class="panel" aria-labelledby="rv-h"><div class="eyebrow">Transparent self-review</div><h2 id="rv-h" style="margin-top:0">Portfolio quality reviewer</h2>'
+ +'<p>This is a criteria-based checklist, not an AI inspection. It does not open or fetch URLs, view private dashboards, inspect your files or verify calculations. You assess the evidence you can see yourself and pick a rating. Do not enter passwords or sensitive information.</p>'
+ +'<p><strong>Strong</strong> = 100 &middot; <strong>Partial</strong> = 50 &middot; <strong>Missing</strong> = 0 &middot; <strong>Not assessed / claim only</strong> = not scored. Only the criteria you rate are scored, and the coverage is shown with every result.</p></section>'
+ +'<section class="panel" aria-labelledby="ov-h"><h2 id="ov-h" style="margin-top:0">Overall portfolio score</h2>'
+ +(ov===null?'<p>Save an assessment for all three parts to calculate the weighted overall score. An unassessed part is never treated as zero.</p>':'<div class="score-big">'+ov+' / 100</div><p class="status">Weighted from your latest saved assessments. This describes the evidence you selected. It does not certify job readiness.</p>')
+ +'<p class="status">Weights: dashboard 40%, GitHub project 30%, portfolio website 30%.</p><div class="score-grid">'+cards+'</div></section>'
+ +'<div class="tabs" role="group" aria-label="Choose what to assess">'+RK.map(function(k){return '<button type="button" data-rvtab="'+k+'" aria-pressed="'+(k===rvTab)+'">'+esc(REV[k].label)+'</button>'}).join('')+'</div>'
+ +'<div id="rvForm">'+formHtml(rvTab)+'</div><div id="rvResult" aria-live="polite">'+(rvLast?resultHtml(rvLast):'')+'</div>'+historyHtml();
+}
+function formHtml(k){
+ var R=REV[k],dr=rvDraft[k]||{};
+ return '<section class="panel" aria-labelledby="fh"><h2 id="fh" style="margin-top:0">'+esc(R.label)+' assessment</h2><p class="status">Rate only what you have personally checked. A claim without evidence you can see stays "Not assessed".</p>'
+ +'<div><label for="rvUrl">'+esc(R.label)+' address (optional, for your own reference)</label><input type="text" id="rvUrl" autocomplete="off" placeholder="Paste a link to remind yourself"><p class="status">Analyst Data Lab will not open, fetch or save this address.</p></div>'
+ +'<div><label for="rvFile">Choose evidence files (optional)</label><input type="file" id="rvFile" multiple accept=".png,.jpg,.jpeg,.webp,.pdf,.xlsx,.pbix"><p class="status">Screenshots, PDF, XLSX or PBIX. Files stay in your browser, are not read, uploaded or scored, and you can remove them below. File names are not saved.</p><ul class="filelist" id="rvFiles">'+filesHtml(k)+'</ul></div>'
+ +'<h3>Criteria and evidence</h3>'+R.crit.map(function(c,i){var v=dr[i]||'na',nm='c_'+k+'_'+i;
+  return '<fieldset class="crit"><legend>'+esc(c[0])+'</legend><p>'+esc(c[1])+'</p><div class="radios">'+['strong','partial','missing','na'].map(function(o){return '<label><input type="radio" name="'+nm+'" value="'+o+'" data-ci="'+i+'"'+(v===o?' checked':'')+'> '+esc(RLAB[o][0])+'</label>'}).join('')+'</div></fieldset>'}).join('')
+ +'<p id="rvCount" class="status"></p><p><button class="btn" type="button" id="rvSave">Save assessment</button> <button class="btn ghost" type="button" id="rvClearForm">Clear this form</button></p>'
+ +'<p class="status">Scores are stored in this browser only so you can compare reassessments. Addresses, notes and file names are not saved.</p></section>';
+}
+function filesHtml(k){return rvFiles[k].map(function(f,i){return '<li>'+(f.url?'<img src="'+f.url+'" alt="Preview of '+esc(f.file.name)+'">':'')+'<span>'+esc(f.file.name)+'</span><button type="button" class="btn ghost small" data-rmfile="'+i+'">Remove<span class="sr"> '+esc(f.file.name)+'</span></button></li>'}).join('')||'<li class="status">No files selected.</li>'}
+function readForm(k){var d={};$$('#rvForm input[type=radio]:checked').forEach(function(r){d[r.getAttribute('data-ci')]=r.value});return d}
+function updateCount(){
+ var k=rvTab,d=readForm(k),n=0;REV[k].crit.forEach(function(_,i){if(d[i]&&d[i]!=='na')n++});
+ var el=$('#rvCount');if(el)el.textContent=n+' of '+REV[k].crit.length+' criteria rated. Rate at least 4 to save.';
+ var b=$('#rvSave');if(b)b.disabled=n<4;
+ return n;
+}
+function compute(k,d){
+ var sum=0,n=0,rows=[];
+ REV[k].crit.forEach(function(c,i){var v=d[i]||'na',sc=RLAB[v][1];if(sc!==null){sum+=sc;n++}rows.push({name:c[0],rec:c[2],v:v,sc:sc})});
+ return {score:Math.round(sum/n),n:n,rows:rows};
+}
+function resultHtml(r){
+ var R=REV[r.k],prev=r.prev,str=r.rows.filter(function(x){return x.v==='strong'}),par=r.rows.filter(function(x){return x.v==='partial'}),mis=r.rows.filter(function(x){return x.v==='missing'}),na=r.rows.filter(function(x){return x.v==='na'});
+ var recs=mis.map(function(x){return {x:x,p:'high'}}).concat(par.map(function(x){return {x:x,p:'med'}}));
+ return '<section class="panel" aria-labelledby="rr"><h2 id="rr" style="margin-top:0">Result: '+esc(R.label)+'</h2><div class="score-big">'+r.score+' / 100</div>'
+ +'<p class="status">Based on '+r.n+' of '+R.crit.length+' criteria you rated. '+(prev!=null?('Previous saved score: '+prev+' ('+(r.score-prev>=0?'+':'')+(r.score-prev)+').'):'This is your first saved assessment for this part.')+'</p>'
+ +'<div class="two"><div><h3>Strengths</h3>'+(str.length?'<ul class="clean">'+str.map(function(x){return '<li>'+esc(x.name)+'</li>'}).join('')+'</ul>':'<p class="status">No criteria rated Strong yet.</p>')+'</div>'
+ +'<div><h3>Weaknesses</h3>'+(mis.length?'<ul class="clean">'+mis.map(function(x){return '<li>'+esc(x.name)+'</li>'}).join('')+'</ul>':'<p class="status">No criteria rated Missing.</p>')+'</div></div>'
+ +'<h3>Recommendations by priority</h3>'+(recs.length?'<ol>'+recs.map(function(o){return '<li><span class="pill '+o.p+'">'+(o.p==='high'?'High priority':'Medium priority')+'</span> <strong>'+esc(o.x.name)+'.</strong> '+esc(o.x.rec)+'</li>'}).join('')+'</ol>':'<p>Nothing is rated Partial or Missing. Keep your evidence up to date.</p>')
+ +'<h3>Next steps</h3><ol>'+(recs.slice(0,3).map(function(o){return '<li>'+esc(o.x.rec)+'</li>'}).join('')||'<li>Ask someone else to review it and note what they find unclear.</li>')+(na.length?'<li>Check and rate the '+na.length+' criteria you left unassessed.</li>':'')+'</ol>'
+ +'<div class="callout warn"><strong>What this cannot verify:</strong> this tool did not open your links, view private dashboards, inspect your files or check your calculations. '+(na.length?('The '+na.length+' unrated criteria are not scored: '+na.map(function(x){return esc(x.name)}).join(', ')+'. '):'')+'The score reflects only the ratings you chose and does not certify job readiness.</div></section>';
+}
+function historyHtml(){
+ var h=hist();
+ if(!h.length)return '<section class="panel"><h2 style="margin-top:0">Assessment history</h2><p class="status">No saved assessments yet. Saved scores appear here so you can compare reassessments.</p></section>';
+ var last={},rows=h.map(function(x){var p=last[x.c];last[x.c]=x.s;return {x:x,d:p===undefined?null:x.s-p}}).reverse();
+ return '<section class="panel" aria-labelledby="hh"><h2 id="hh" style="margin-top:0">Assessment history</h2><p class="status">Stored in this browser only. Change shows the difference from the previous saved assessment of the same part.</p><div class="tablewrap" tabindex="0" role="region" aria-label="Assessment history, scrollable"><table><caption class="sr">Saved assessments</caption><thead><tr><th scope="col">Saved</th><th scope="col">Part</th><th scope="col">Score</th><th scope="col">Criteria rated</th><th scope="col">Change</th></tr></thead><tbody>'
+ +rows.map(function(o){return '<tr><td>'+esc(fmtDate(o.x.t))+'</td><td>'+esc(REV[o.x.c].label)+'</td><td>'+o.x.s+'</td><td>'+o.x.n+' of '+REV[o.x.c].crit.length+'</td><td>'+(o.d===null?'First':(o.d>0?'+':'')+o.d)+'</td></tr>'}).join('')+'</tbody></table></div><p><button class="btn ghost small" type="button" id="rvClearHist">Clear assessment history</button></p></section>';
+}
+
+/* ---------- router ---------- */
+function parseQS(s){var o={};(s||'').split('&').forEach(function(p){if(!p)return;var a=p.split('=');o[decodeURIComponent(a[0])]=decodeURIComponent((a[1]||'').replace(/\+/g,' '))});return o}
+var TITLES={home:'Overview',datasets:'Explore datasets',projects:'Project ideas',portfolio:'Build your portfolio',sources:'Source directory',about:'About the lab'};
+function render(first){
+ var h=location.hash||'#/';var pq=h.slice(1).split('?');var parts=pq[0].split('/').filter(Boolean);var qs=parseQS(pq[1]);
+ var app=$('#app'),nav='home',html,t='Overview';
+ var r=parts[0]||'';
+ if(r===''){html=vOverview()}
+ else if(r==='datasets'){nav='datasets';html=vDatasets(qs);t='Explore datasets'}
+ else if(r==='dataset'){nav='datasets';var d=byId(parts[1]);html=vDetail(parts[1]);t=d?d.title:'Not found'}
+ else if(r==='projects'){nav='projects';html=vProjects();t=TITLES.projects}
+ else if(r==='portfolio'){nav='portfolio';html=vPortfolio(parts[1]);t=TITLES.portfolio}
+ else if(r==='sources'){nav='sources';html=vSources();t=TITLES.sources}
+ else if(r==='about'){nav='about';html=vAbout();t=TITLES.about}
+ else{html=vNotFound();t='Not found'}
+ app.innerHTML=html;
+ document.title=t+' | Analyst Data Lab – Dataset & Portfolio Hub';
+ $$('nav.main a').forEach(function(a){if(a.getAttribute('data-nav')===nav)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(r==='sources')sourceList();
+ if(r==='portfolio'&&parts[1]==='reviewer')updateCount();
+ if(!first){window.scrollTo(0,0);var hh=$('h1',app);if(hh){hh.setAttribute('tabindex','-1');hh.focus()}}
+ $('#mainNav').classList.remove('open');$('#menuBtn').setAttribute('aria-expanded','false');
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',function(e){
+ var t=e.target;
+ var st=t.closest&&t.closest('[data-stage]');
+ if(st){e.preventDefault();curStage=+st.getAttribute('data-stage');rerenderPath(true);return}
+ var sb=t.closest&&t.closest('[data-step]');
+ if(sb){curStage=Math.min(5,Math.max(1,curStage+ +sb.getAttribute('data-step')));rerenderPath(true);return}
+ if(t.id==='menuBtn'){var n=$('#mainNav'),o=n.classList.toggle('open');t.setAttribute('aria-expanded',String(o));return}
+ if(t.id==='fclear'){F={q:'',category:'',industry:'',difficulty:'',coverage:'',format:'',tool:''};$$('#fform select').forEach(function(s){s.value=''});$('#fq').value='';applyFilters();return}
+ if(t.id==='clReset'){if(confirm('Reset your project checklist?')){sset('adl.checklist.v1',{});rerenderPath(false)}return}
+ var rt=t.closest&&t.closest('[data-rvtab]');
+ if(rt){rvDraft[rvTab]=readForm(rvTab);rvTab=rt.getAttribute('data-rvtab');rvLast=null;rerenderRv();return}
+ var rf=t.closest&&t.closest('[data-rmfile]');
+ if(rf){var i=+rf.getAttribute('data-rmfile'),f=rvFiles[rvTab][i];if(f&&f.url)URL.revokeObjectURL(f.url);rvFiles[rvTab].splice(i,1);$('#rvFiles').innerHTML=filesHtml(rvTab);return}
+ if(t.id==='rvClearForm'){rvDraft[rvTab]={};$$('#rvForm input[type=radio]').forEach(function(r){r.checked=r.value==='na'});updateCount();return}
+ if(t.id==='rvClearHist'){if(confirm('Clear all saved assessments from this browser?')){sset('adl.reviews.v1',[]);rvLast=null;rerenderRv()}return}
+ if(t.id==='rvSave'){
+  var d=readForm(rvTab),n=updateCount();if(n<4)return;
+  var c=compute(rvTab,d),h=hist(),pl=latest(rvTab);
+  h.push({c:rvTab,s:c.score,n:c.n,t:Date.now()});sset('adl.reviews.v1',h);
+  rvLast={k:rvTab,score:c.score,n:c.n,rows:c.rows,prev:pl?pl.s:null};rvDraft[rvTab]=d;
+  var keep=rvTab;rerenderRv();var rr=$('#rr');if(rr){rr.setAttribute('tabindex','-1');rr.focus()}toast('Assessment saved in this browser');return}
+});
+document.addEventListener('submit',function(e){
+ if(e.target.id==='heroSearch'){e.preventDefault();var q=$('#hq').value.trim();location.hash='#/datasets'+(q?'?q='+encodeURIComponent(q):'')}
+});
+document.addEventListener('input',function(e){
+ var t=e.target;
+ if(t.id==='fq'){F.q=t.value;applyFilters()}
+ else if(t.id==='sq'){sourceList()}
+});
+document.addEventListener('change',function(e){
+ var t=e.target;
+ if(t.getAttribute&&t.getAttribute('data-f')){F[t.getAttribute('data-f')]=t.value;applyFilters()}
+ else if(t.id==='scat'){sourceList()}
+ else if(t.getAttribute&&t.getAttribute('data-ck')!==null&&t.getAttribute('data-ck')!==undefined&&t.type==='checkbox'&&t.hasAttribute('data-ck')){var s=sget('adl.checklist.v1',{});s[t.getAttribute('data-ck')]=t.checked;sset('adl.checklist.v1',s);updateChecklist()}
+ else if(t.id==='stageDone'){var q=stageState();q[curStage]=t.checked;sset('adl.stages.v1',q);rerenderPath(false);var b=$('#stageDone');if(b)b.focus()}
+ else if(t.id==='rvFile'){var fs=Array.prototype.slice.call(t.files||[]);fs.forEach(function(f){rvFiles[rvTab].push({file:f,url:/^image\//.test(f.type)?URL.createObjectURL(f):null})});t.value='';$('#rvFiles').innerHTML=filesHtml(rvTab)}
+ else if(t.type==='radio'&&t.name&&t.name.indexOf('c_')===0){updateCount()}
+});
+function applyFilters(){
+ var res=resultsHtml();$('#fresults').innerHTML=res.html;
+ var m='Showing '+res.n+' of '+DS.length+' datasets';$('#fcount').textContent=m;$('#live').textContent=m;
+}
+function updateChecklist(){
+ var st=checkState(),n=st.filter(Boolean).length;
+ $('#clText').innerHTML='<strong>'+n+' of '+CHECK.length+' complete</strong>';
+ var b=$('#clBar');b.setAttribute('aria-valuenow',n);b.firstChild.style.width=Math.round(n/CHECK.length*100)+'%';
+}
+function rerenderPath(focus){
+ var app=$('#app');var y=window.scrollY;
+ var h=location.hash;if(!/#\/portfolio$/.test(h)&&h!=='#/portfolio'){return}
+ var tmp=document.createElement('div');tmp.innerHTML=pathHtml();
+ var old=$('.panel[aria-labelledby=cl-h]');
+ var st=$('.stages'),body=$('#stageBody');
+ var nw={cl:$('.panel[aria-labelledby=cl-h]',tmp),st:$('.stages',tmp),body:$('#stageBody',tmp)};
+ if(old)old.replaceWith(nw.cl);if(st)st.replaceWith(nw.st);if(body)body.replaceWith(nw.body);
+ if(focus){var hh=$('#stage-h');if(hh){hh.setAttribute('tabindex','-1');hh.focus()}}else{window.scrollTo(0,y)}
+}
+function rerenderRv(){
+ var h=$('#app');var tabs=location.hash;
+ h.innerHTML=vPortfolio('reviewer');updateCount();
+}
+window.addEventListener('hashchange',function(){render(false)});
+document.addEventListener('DOMContentLoaded',function(){});
+render(true);
+})();
+</script>
+</body>
+</html>
